@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <section style="border-bottom: none; padding-top: 12px;">
+    <h1>RSVP</h1>
+    <p class="muted">Enter the invite code from your invitation to load your party's RSVP form.</p>
+
+    <div class="card">
+      <form id="code-lookup-form" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input
+          id="rsvp-code-input"
+          type="text"
+          value="{{ initial_code }}"
+          placeholder="e.g. JN91"
+          maxlength="12"
+          required
+          style="padding: 10px 14px; font-size: 1rem; text-transform: uppercase; border: 1px solid var(--border); border-radius: 6px; min-width: 180px;"
+        />
+        <button class="btn" type="submit">Continue</button>
+      </form>
+      <p id="lookup-status" class="muted" style="margin-top: 12px;"></p>
+    </div>
+
+    <div id="rsvp-dynamic-container" style="margin-top: 24px;"></div>
+  </section>
+
+  <script>
+    window.RSVP_CONFIG = {
+      appsScriptUrl: {{ apps_script_url | tojson }},
+      enFormAction: {{ en_form_action | tojson }},
+      esFormAction: {{ es_form_action | tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='rsvp.js') }}"></script>
+{% endblock %}
