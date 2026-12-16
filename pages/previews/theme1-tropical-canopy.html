@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carla &amp; Pablo — June 19, 2027 · Cozumel, Mexico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --linen:    #E8E0D5;
+      --green:    #2D4A32;
+      --green2:   #3D6142;
+      --magenta:  #C4176A;
+      --hotpink:  #E8368A;
+      --orange:   #E8831A;
+      --cobalt:   #2255A4;
+      --ink:      #2A2420;
+      --muted:    #7A6E68;
+      --cream:    #F4EFE8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--linen);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 60px;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(45, 74, 50, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-brand {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--cream);
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 232, 0.88);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      text-align: center;
+      padding-bottom: 3.5rem;
+    }
+
+    /* Botanical SVG banner */
+    .botanical-banner {
+      width: 100%;
+      display: block;
+      max-height: 340px;
+    }
+
+    .hero-date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2.5rem;
+    }
+    .hero-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: var(--ink);
+      line-height: 1.1;
+      margin-top: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+    .hero-flourish {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--magenta);
+      margin-top: 0.6rem;
+      display: block;
+    }
+    .btn-rsvp {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 2.8rem;
+      background: var(--green);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-rsvp:hover { background: var(--green2); transform: translateY(-2px); }
+
+    /* ===================== WAVE DIVIDERS ===================== */
+    .wave-divider {
+      width: 100%;
+      display: block;
+      overflow: hidden;
+      line-height: 0;
+      height: 64px;
+    }
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+      height: 64px;
+      animation: waveSlide 8s ease-in-out infinite alternate;
+    }
+    .wave-divider.flip svg {
+      animation: waveSlideFlip 8s ease-in-out infinite alternate;
+    }
+    @keyframes waveSlide {
+      from { transform: translateX(-50px); }
+      to   { transform: translateX(50px);  }
+    }
+    @keyframes waveSlideFlip {
+      from { transform: translateX(50px) scaleX(-1); }
+      to   { transform: translateX(-50px) scaleX(-1); }
+    }
+
+    /* ===================== SECTIONS ===================== */
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-heading em {
+      font-style: italic;
+      color: var(--magenta);
+    }
+    .section-body {
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .section-body p + p { margin-top: 0.9rem; }
+    .section-body ul {
+      margin: 0.8rem 0 0.8rem 1.4rem;
+      list-style: none;
+      padding: 0;
+    }
+    .section-body ul li {
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+    .section-body ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--magenta);
+      font-size: 1.4rem;
+      line-height: 1.1;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.4rem;
+    }
+    @media (max-width: 540px) {
+      .detail-row { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+    .detail-box {
+      border-left: 2px solid var(--magenta);
+      padding-left: 1rem;
+    }
+    .detail-box .label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .detail-box .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Registry / special quote */
+    .quote-block {
+      border-top: 1px solid rgba(196,23,106,0.25);
+      border-bottom: 1px solid rgba(196,23,106,0.25);
+      padding: 1.4rem 0;
+      margin-top: 1.4rem;
+      text-align: center;
+    }
+    .quote-block .flourish-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--magenta);
+    }
+    .quote-block p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ===================== RSVP SECTION ===================== */
+    #rsvp {
+      text-align: center;
+      max-width: 560px;
+    }
+    #rsvp .section-heading { margin-bottom: 0.4rem; }
+    .rsvp-deadline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      display: block;
+    }
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .rsvp-input-group {
+      display: flex;
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--muted);
+      overflow: hidden;
+    }
+    .rsvp-input-group input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--ink);
+    }
+    .rsvp-input-group input::placeholder {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.65rem;
+    }
+    .rsvp-input-group button {
+      padding: 0.85rem 1.6rem;
+      background: var(--green);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .rsvp-input-group button:hover { background: var(--green2); }
+    .rsvp-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ===================== PHOTO ALBUM ===================== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 540px) {
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .photo-placeholder {
+      aspect-ratio: 4/3;
+      background: rgba(45, 74, 50, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .photo-placeholder svg { opacity: 0.35; }
+    .photo-placeholder span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+      padding: 3.5rem 2rem 2.5rem;
+    }
+    .footer-names {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #fff;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .footer-url {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 239, 232, 0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-url:hover { color: rgba(244,239,232,0.95); }
+    .footer-divider {
+      width: 48px;
+      height: 1px;
+      background: rgba(244,239,232,0.3);
+      margin: 1.5rem auto 1.4rem;
+    }
+    .footer-fine {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(244, 239, 232, 0.4);
+      text-transform: uppercase;
+    }
+
+    /* ===================== EXPLORE GRID ===================== */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+      margin-top: 1.6rem;
+    }
+    @media (max-width: 480px) {
+      .explore-grid { grid-template-columns: 1fr; }
+    }
+    .explore-card {
+      padding: 1.4rem 1.2rem;
+      border-top: 2px solid var(--magenta);
+    }
+    .explore-card .ec-icon {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .explore-card .ec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .explore-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ===================== DRESS CODE BADGES ===================== */
+    .dress-badges {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .dress-badge {
+      flex: 1;
+      min-width: 180px;
+      padding: 1.2rem 1rem;
+      border: 1px solid rgba(196,23,106,0.25);
+      text-align: center;
+    }
+    .dress-badge .db-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .dress-badge .db-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .dress-badge p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav id="main-nav">
+  <a class="nav-brand" href="#">C &amp; P · 2027</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#venue">Venue</a></li>
+    <li><a href="#travel">Travel</a></li>
+    <li><a href="#dresscode">Dress Code</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#registry">Registry</a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#rsvp">RSVP</a></li>
+  </ul>
+</nav>
+
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+
+  <!-- BOTANICAL BANNER SVG -->
+  <svg class="botanical-banner" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <!-- Gradients for depth -->
+      <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D4CCB8"/>
+        <stop offset="100%" stop-color="#E8E0D5"/>
+      </linearGradient>
+      <radialGradient id="orchidCenter" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E8368A" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="softBlur">
+        <feGaussianBlur stdDeviation="1.2"/>
+      </filter>
+    </defs>
+
+    <!-- Background wash -->
+    <rect width="1200" height="340" fill="url(#bgGrad)"/>
+
+    <!-- ===== LEFT PALM FRONDS ===== -->
+    <!-- Main large left frond arc -->
+    <path d="M -20 -10 C 60 40, 140 90, 220 160 C 260 195, 300 230, 320 260" stroke="#2D4A32" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- Left frond leaflets from the main stem -->
+    <path d="M 40 20 C 20 60, 10 110, 30 150" stroke="#2D4A32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M 40 20 C 70 50, 100 90, 95 140" stroke="#3D6142" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M 80 50 C 55 90, 45 135, 60 175" stroke="#2D4A32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 80 50 C 115 80, 135 120, 125 165" stroke="#3D6142" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 130 95 C 100 130, 90 170, 105 210" stroke="#2D4A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 130 95 C 165 125, 180 165, 165 205" stroke="#4A7050" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Secondary palm stem left -->
+    <path d="M -30 20 C 50 70, 130 120, 200 190 C 240 225, 275 255, 285 285" stroke="#3D6142" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Extra droopy frond left -->
+    <path d="M 10 5 C -10 55, -5 115, 20 160" stroke="#4A7050" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 10 5 C 45 45, 60 100, 50 150" stroke="#2D4A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- Left palm frond filled leaf shapes (wider fan leaves) -->
+    <path d="M 60 35 C 25 65, 5 110, 15 155 C 30 145, 55 110, 75 80 Z" fill="#2D4A32" opacity="0.75"/>
+    <path d="M 60 35 C 95 60, 115 105, 100 150 C 80 138, 68 100, 72 65 Z" fill="#3D6142" opacity="0.7"/>
+    <path d="M 110 80 C 75 108, 60 150, 72 192 C 90 180, 108 148, 120 115 Z" fill="#2D4A32" opacity="0.65"/>
+    <path d="M 110 80 C 148 103, 162 148, 145 190 C 128 178, 120 143, 122 110 Z" fill="#4A7050" opacity="0.6"/>
+    <path d="M 170 130 C 135 155, 118 195, 128 232 C 148 220, 165 190, 174 158 Z" fill="#2D4A32" opacity="0.6"/>
+    <path d="M 170 130 C 208 150, 220 192, 200 230 C 182 218, 178 183, 178 152 Z" fill="#3D6142" opacity="0.55"/>
+
+    <!-- ===== RIGHT PALM FRONDS ===== -->
+    <!-- Main large right frond arc -->
+    <path d="M 1220 -10 C 1140 40, 1060 90, 980 160 C 940 195, 900 230, 880 260" stroke="#2D4A32" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- Right frond leaflets -->
+    <path d="M 1160 20 C 1180 60, 1190 110, 1170 150" stroke="#2D4A32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M 1160 20 C 1130 50, 1100 90, 1105 140" stroke="#3D6142" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M 1120 50 C 1145 90, 1155 135, 1140 175" stroke="#2D4A32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 1120 50 C 1085 80, 1065 120, 1075 165" stroke="#3D6142" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 1070 95 C 1100 130, 1110 170, 1095 210" stroke="#2D4A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 1070 95 C 1035 125, 1020 165, 1035 205" stroke="#4A7050" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Secondary palm stem right -->
+    <path d="M 1230 20 C 1150 70, 1070 120, 1000 190 C 960 225, 925 255, 915 285" stroke="#3D6142" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- Extra right frond -->
+    <path d="M 1190 5 C 1210 55, 1205 115, 1180 160" stroke="#4A7050" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M 1190 5 C 1155 45, 1140 100, 1150 150" stroke="#2D4A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- Right palm filled leaf shapes -->
+    <path d="M 1140 35 C 1175 65, 1195 110, 1185 155 C 1170 145, 1145 110, 1125 80 Z" fill="#2D4A32" opacity="0.75"/>
+    <path d="M 1140 35 C 1105 60, 1085 105, 1100 150 C 1120 138, 1132 100, 1128 65 Z" fill="#3D6142" opacity="0.7"/>
+    <path d="M 1090 80 C 1125 108, 1140 150, 1128 192 C 1110 180, 1092 148, 1080 115 Z" fill="#2D4A32" opacity="0.65"/>
+    <path d="M 1090 80 C 1052 103, 1038 148, 1055 190 C 1072 178, 1080 143, 1078 110 Z" fill="#4A7050" opacity="0.6"/>
+    <path d="M 1030 130 C 1065 155, 1082 195, 1072 232 C 1052 220, 1035 190, 1026 158 Z" fill="#2D4A32" opacity="0.6"/>
+    <path d="M 1030 130 C 992 150, 980 192, 1000 230 C 1018 218, 1022 183, 1022 152 Z" fill="#3D6142" opacity="0.55"/>
+
+    <!-- ===== MONSTERA LEAVES (scattered) ===== -->
+    <!-- Left monstera -->
+    <g transform="translate(240 95) rotate(-25)">
+      <path d="M 0 0 C -15 -40, -5 -80, 20 -95 C 35 -100, 50 -90, 55 -70 C 60 -50, 50 -20, 40 0 C 30 18, 10 22, 0 0 Z" fill="#2D4A32" opacity="0.7"/>
+      <!-- Monstera cuts -->
+      <path d="M 15 -30 C 5 -35, -5 -32, -8 -25" stroke="#E8E0D5" stroke-width="4" fill="none" opacity="0.6"/>
+      <path d="M 28 -60 C 18 -65, 8 -60, 6 -52" stroke="#E8E0D5" stroke-width="3.5" fill="none" opacity="0.6"/>
+      <path d="M 42 -20 C 46 -28, 52 -24, 50 -16" stroke="#E8E0D5" stroke-width="3.5" fill="none" opacity="0.6"/>
+    </g>
+    <!-- Right monstera -->
+    <g transform="translate(950 85) rotate(20)">
+      <path d="M 0 0 C 15 -40, 5 -80, -20 -95 C -35 -100, -50 -90, -55 -70 C -60 -50, -50 -20, -40 0 C -30 18, -10 22, 0 0 Z" fill="#2D4A32" opacity="0.65"/>
+      <path d="M -15 -30 C -5 -35, 5 -32, 8 -25" stroke="#E8E0D5" stroke-width="4" fill="none" opacity="0.6"/>
+      <path d="M -28 -60 C -18 -65, -8 -60, -6 -52" stroke="#E8E0D5" stroke-width="3.5" fill="none" opacity="0.6"/>
+      <path d="M -42 -20 C -46 -28, -52 -24, -50 -16" stroke="#E8E0D5" stroke-width="3.5" fill="none" opacity="0.6"/>
+    </g>
+
+    <!-- ===== BIRD OF PARADISE FLOWER (center-left area) ===== -->
+    <g transform="translate(355 165)">
+      <!-- Green spathe base -->
+      <path d="M 0 0 C -8 -25, -5 -65, 10 -85 C 20 -98, 38 -92, 42 -75 C 48 -55, 35 -20, 0 0 Z" fill="#2D4A32" opacity="0.9"/>
+      <!-- Orange petals (upper) -->
+      <path d="M 18 -72 C 10 -105, 25 -130, 48 -128 C 62 -126, 68 -110, 60 -92 C 52 -76, 38 -68, 18 -72 Z" fill="#E8831A"/>
+      <path d="M 32 -68 C 30 -102, 50 -128, 72 -122 C 84 -116, 86 -99, 76 -82 C 66 -67, 50 -63, 32 -68 Z" fill="#E8831A"/>
+      <path d="M 44 -63 C 48 -97, 70 -120, 90 -110 C 100 -103, 100 -86, 88 -71 C 76 -58, 60 -56, 44 -63 Z" fill="#E98D2A" opacity="0.9"/>
+      <!-- Blue spike (the distinctive blue tongue) -->
+      <path d="M 15 -75 C 20 -105, 35 -128, 55 -140 C 68 -148, 80 -140, 78 -125 C 76 -110, 60 -95, 42 -82 C 30 -72, 18 -70, 15 -75 Z" fill="#2255A4"/>
+      <path d="M 22 -78 C 30 -108, 48 -130, 65 -138 C 74 -142, 80 -135, 76 -122 C 72 -108, 56 -92, 40 -80 Z" fill="#3366C4" opacity="0.7"/>
+      <!-- Magenta base accent -->
+      <path d="M 0 0 C 5 -15, 18 -30, 28 -38 C 22 -42, 10 -38, 0 -28 Z" fill="#C4176A" opacity="0.85"/>
+      <path d="M 5 -5 C 12 -20, 25 -35, 36 -42 C 30 -48, 18 -42, 8 -30 Z" fill="#C4176A" opacity="0.7"/>
+      <!-- Stem -->
+      <line x1="0" y1="0" x2="-10" y2="80" stroke="#3D6142" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== BOUGAINVILLEA SPRIGS (right side + scattered) ===== -->
+    <!-- Right side bougainvillea cluster -->
+    <g transform="translate(820 70)">
+      <!-- Branches -->
+      <path d="M 0 0 C 20 25, 35 55, 30 85" stroke="#3D6142" stroke-width="2.5" fill="none"/>
+      <path d="M 0 0 C -15 30, -20 60, -10 90" stroke="#3D6142" stroke-width="2.5" fill="none"/>
+      <path d="M 0 0 C 40 20, 65 45, 70 75" stroke="#4A7050" stroke-width="2" fill="none"/>
+      <!-- Bracts (the papery colored "petals") — magenta -->
+      <ellipse cx="28" cy="82" rx="12" ry="7" fill="#C4176A" opacity="0.9" transform="rotate(-30 28 82)"/>
+      <ellipse cx="38" cy="78" rx="11" ry="6" fill="#E8368A" opacity="0.85" transform="rotate(15 38 78)"/>
+      <ellipse cx="22" cy="88" rx="10" ry="6" fill="#C4176A" opacity="0.8" transform="rotate(-55 22 88)"/>
+      <ellipse cx="-8" cy="88" rx="12" ry="7" fill="#E8368A" opacity="0.9" transform="rotate(20 -8 88)"/>
+      <ellipse cx="-18" cy="82" rx="11" ry="6" fill="#C4176A" opacity="0.85" transform="rotate(-10 -18 82)"/>
+      <ellipse cx="-10" cy="96" rx="10" ry="6" fill="#E8368A" opacity="0.8" transform="rotate(40 -10 96)"/>
+      <ellipse cx="68" cy="72" rx="12" ry="7" fill="#C4176A" opacity="0.88" transform="rotate(-20 68 72)"/>
+      <ellipse cx="78" cy="68" rx="10" ry="6" fill="#E8368A" opacity="0.82" transform="rotate(25 78 68)"/>
+      <ellipse cx="62" cy="80" rx="11" ry="6" fill="#C4176A" opacity="0.78" transform="rotate(-45 62 80)"/>
+      <!-- Tiny yellow-white true flowers at center of each bract cluster -->
+      <circle cx="30" cy="84" r="3" fill="#FFF8E8" opacity="0.9"/>
+      <circle cx="-10" cy="90" r="3" fill="#FFF8E8" opacity="0.9"/>
+      <circle cx="70" cy="74" r="3" fill="#FFF8E8" opacity="0.9"/>
+    </g>
+
+    <!-- Left side bougainvillea sprigs -->
+    <g transform="translate(275 55)">
+      <path d="M 0 0 C -20 28, -32 58, -28 88" stroke="#3D6142" stroke-width="2.5" fill="none"/>
+      <path d="M 0 0 C 12 30, 18 62, 10 92" stroke="#4A7050" stroke-width="2" fill="none"/>
+      <ellipse cx="-26" cy="85" rx="12" ry="7" fill="#C4176A" opacity="0.88" transform="rotate(25 -26 85)"/>
+      <ellipse cx="-36" cy="80" rx="10" ry="6" fill="#E8368A" opacity="0.82" transform="rotate(-15 -36 80)"/>
+      <ellipse cx="-20" cy="93" rx="11" ry="6" fill="#C4176A" opacity="0.78" transform="rotate(50 -20 93)"/>
+      <ellipse cx="8" cy="90" rx="12" ry="7" fill="#E8368A" opacity="0.9" transform="rotate(-25 8 90)"/>
+      <ellipse cx="18" cy="86" rx="10" ry="6" fill="#C4176A" opacity="0.84" transform="rotate(10 18 86)"/>
+      <circle cx="-28" cy="87" r="3" fill="#FFF8E8" opacity="0.9"/>
+      <circle cx="10" cy="92" r="3" fill="#FFF8E8" opacity="0.9"/>
+    </g>
+
+    <!-- ===== WHITE ORCHID BLOSSOMS ===== -->
+    <!-- Orchid cluster 1 (upper right area) -->
+    <g transform="translate(910 50)">
+      <!-- Stem with small nodes -->
+      <path d="M 0 0 C 5 20, 8 45, 5 70 C 3 90, 0 110, -5 130" stroke="#4A7050" stroke-width="2" fill="none"/>
+      <!-- Orchid 1 -->
+      <g transform="translate(5 70)">
+        <!-- 5 petals -->
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="white" opacity="0.95" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="white" opacity="0.95" transform="rotate(72 0 0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="white" opacity="0.95" transform="rotate(144 0 0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="white" opacity="0.95" transform="rotate(216 0 0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" fill="white" opacity="0.95" transform="rotate(288 0 0)"/>
+        <!-- lip petal (larger) -->
+        <ellipse cx="0" cy="16" rx="9" ry="13" fill="white" opacity="0.98"/>
+        <!-- pink center markings -->
+        <ellipse cx="0" cy="12" rx="4" ry="5" fill="#E8368A" opacity="0.35"/>
+        <circle cx="0" cy="0" r="4" fill="#FFF5F8" opacity="0.95"/>
+        <circle cx="0" cy="0" r="2" fill="#E8368A" opacity="0.5"/>
+      </g>
+      <!-- Orchid 2 (smaller, up the stem) -->
+      <g transform="translate(-8 38)">
+        <ellipse cx="0" cy="-11" rx="6" ry="10" fill="white" opacity="0.9" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-11" rx="6" ry="10" fill="white" opacity="0.9" transform="rotate(72 0 0)"/>
+        <ellipse cx="0" cy="-11" rx="6" ry="10" fill="white" opacity="0.9" transform="rotate(144 0 0)"/>
+        <ellipse cx="0" cy="-11" rx="6" ry="10" fill="white" opacity="0.9" transform="rotate(216 0 0)"/>
+        <ellipse cx="0" cy="-11" rx="6" ry="10" fill="white" opacity="0.9" transform="rotate(288 0 0)"/>
+        <ellipse cx="0" cy="12" rx="8" ry="11" fill="white" opacity="0.95"/>
+        <ellipse cx="0" cy="10" rx="3" ry="4" fill="#E8368A" opacity="0.3"/>
+        <circle cx="0" cy="0" r="3" fill="#FFF5F8" opacity="0.95"/>
+        <circle cx="0" cy="0" r="1.5" fill="#E8368A" opacity="0.5"/>
+      </g>
+      <!-- Orchid bud (closed) -->
+      <g transform="translate(-5 125)">
+        <ellipse cx="0" cy="0" rx="5" ry="10" fill="white" opacity="0.85"/>
+        <ellipse cx="0" cy="0" rx="3" ry="8" fill="#F0D8E0" opacity="0.6"/>
+      </g>
+      <!-- Leaf -->
+      <path d="M -2 20 C -20 10, -30 20, -20 38 C -10 50, 2 44, -2 20 Z" fill="#3D6142" opacity="0.7"/>
+    </g>
+
+    <!-- Orchid cluster 2 (left side, lower) -->
+    <g transform="translate(305 130)">
+      <path d="M 0 0 C -3 18, -5 38, -3 58" stroke="#4A7050" stroke-width="2" fill="none"/>
+      <g transform="translate(-3 55)">
+        <ellipse cx="0" cy="-12" rx="6" ry="10" fill="white" opacity="0.92" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="10" fill="white" opacity="0.92" transform="rotate(72 0 0)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="10" fill="white" opacity="0.92" transform="rotate(144 0 0)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="10" fill="white" opacity="0.92" transform="rotate(216 0 0)"/>
+        <ellipse cx="0" cy="-12" rx="6" ry="10" fill="white" opacity="0.92" transform="rotate(288 0 0)"/>
+        <ellipse cx="0" cy="14" rx="8" ry="12" fill="white" opacity="0.96"/>
+        <ellipse cx="0" cy="11" rx="3.5" ry="4.5" fill="#E8368A" opacity="0.32"/>
+        <circle cx="0" cy="0" r="3.5" fill="#FFF5F8" opacity="0.95"/>
+        <circle cx="0" cy="0" r="1.8" fill="#E8368A" opacity="0.48"/>
+      </g>
+      <path d="M 0 15 C 18 5, 28 15, 18 32 C 8 44, -3 38, 0 15 Z" fill="#3D6142" opacity="0.65"/>
+    </g>
+
+    <!-- Extra small botanical details: tiny leaves scattered -->
+    <ellipse cx="460" cy="55" rx="18" ry="8" fill="#2D4A32" opacity="0.4" transform="rotate(-40 460 55)"/>
+    <ellipse cx="470" cy="62" rx="15" ry="6" fill="#3D6142" opacity="0.35" transform="rotate(-20 470 62)"/>
+    <ellipse cx="720" cy="48" rx="18" ry="8" fill="#2D4A32" opacity="0.4" transform="rotate(35 720 48)"/>
+    <ellipse cx="710" cy="58" rx="15" ry="6" fill="#3D6142" opacity="0.35" transform="rotate(15 710 58)"/>
+    <!-- Small berries/buds -->
+    <circle cx="455" cy="78" r="4" fill="#C4176A" opacity="0.65"/>
+    <circle cx="465" cy="84" r="3" fill="#E8368A" opacity="0.6"/>
+    <circle cx="460" cy="90" r="3.5" fill="#C4176A" opacity="0.55"/>
+    <circle cx="730" cy="72" r="4" fill="#C4176A" opacity="0.65"/>
+    <circle cx="720" cy="80" r="3" fill="#E8368A" opacity="0.6"/>
+    <circle cx="736" cy="82" r="3.5" fill="#C4176A" opacity="0.55"/>
+
+    <!-- Bottom fade so SVG blends into linen bg -->
+    <defs>
+      <linearGradient id="fadeToBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="70%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="#E8E0D5"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="340" fill="url(#fadeToBg)"/>
+  </svg>
+
+  <!-- Hero text -->
+  <p class="hero-date">June 19, 2027 &nbsp;·&nbsp; Cozumel, Mexico</p>
+  <h1 class="hero-names">Carla &amp; Pablo</h1>
+  <span class="hero-flourish">invite you to celebrate</span>
+  <a href="#rsvp" class="btn-rsvp">RSVP</a>
+</section>
+
+
+<!-- WAVE 1 (down into about) -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 8, 360 56, 540 32 C720 8, 900 56, 1080 32 C1260 8, 1380 48, 1440 32 L1440 64 L0 64 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="visible" style="background:var(--linen);">
+  <span class="section-label">Our Story</span>
+  <h2 class="section-heading">Five Years, One <em>Beautiful</em> Yes</h2>
+  <div class="section-body">
+    <p>After five years together and getting engaged in Paris, we cannot wait to bring our family and friends from the U.S., Mexico, and beyond together on the island of Cozumel.</p>
+    <p>We chose Cozumel because it holds the warmth and beauty that feels like us — turquoise water, tropical color, and a spirit of celebration. We are beyond grateful that you are making the journey to share this day with us.</p>
+    <div class="detail-row">
+      <div class="detail-box">
+        <span class="label">Ceremony</span>
+        <span class="value">Saturday, June 19, 2027<br/>4:00 PM</span>
+      </div>
+      <div class="detail-box">
+        <span class="label">Venue</span>
+        <span class="value">Dreams Cozumel Cape<br/>Resort &amp; Spa</span>
+      </div>
+      <div class="detail-box">
+        <span class="label">Location</span>
+        <span class="value">Cozumel, Quintana Roo<br/>Mexico</span>
+      </div>
+      <div class="detail-box">
+        <span class="label">Reception</span>
+        <span class="value">To follow<br/>at the Resort</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WAVE 2 -->
+<div class="wave-divider flip">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 56, 360 8, 540 32 C720 56, 900 8, 1080 32 C1260 56, 1380 16, 1440 32 L1440 0 L0 0 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== VENUE ===================== -->
+<section id="venue">
+  <span class="section-label">Accommodations</span>
+  <h2 class="section-heading">Dreams Cozumel Cape<br/><em>Resort &amp; Spa</em></h2>
+  <div class="section-body">
+    <p>We will be celebrating at the stunning <strong>Dreams Cozumel Cape Resort &amp; Spa</strong>, a beachfront all-inclusive resort perched at the southern tip of the island overlooking the Caribbean Sea.</p>
+    <p>We have arranged a room block at the resort for our guests at a special group rate. Full room block details — including rates, booking instructions, and the reservation deadline — will be included with your formal invitation.</p>
+    <div class="quote-block">
+      <span class="flourish-text">Stay, play, and celebrate — all in one place.</span>
+      <p>Room block details to follow with invitation.</p>
+    </div>
+    <p style="margin-top:1.2rem;">The resort features multiple restaurants and bars, a spa, beach access, water sports, and all the amenities you need for a memorable island stay. We encourage guests to arrive a day or two early to settle in and enjoy the island before the festivities begin.</p>
+  </div>
+</section>
+
+
+<!-- WAVE 3 -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 8, 360 56, 540 32 C720 8, 900 56, 1080 32 C1260 8, 1380 48, 1440 32 L1440 64 L0 64 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== TRAVEL ===================== -->
+<section id="travel">
+  <span class="section-label">Getting Here</span>
+  <h2 class="section-heading">Your Journey to <em>Cozumel</em></h2>
+  <div class="section-body">
+    <p>Cozumel is a Caribbean island accessible by air or by ferry from the mainland. Here are the most convenient travel options for our guests:</p>
+
+    <p><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--green);">Flying into Cozumel (CZM)</strong></p>
+    <ul>
+      <li>Direct flights available from <strong>Houston (IAH)</strong> and <strong>Dallas (DFW)</strong> year-round via United &amp; American</li>
+      <li>Connections via <strong>Mexico City (MEX)</strong> on Aeroméxico and others</li>
+      <li>Fly directly into the island — no ferry required</li>
+    </ul>
+
+    <p><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--green);">Flying into Cancún (CUN)</strong></p>
+    <ul>
+      <li>Non-stop options from <strong>San Jose (SJC)</strong> and <strong>San Francisco (SFO)</strong></li>
+      <li>Non-stops also from <strong>Dallas (DFW)</strong> and <strong>Houston (IAH)</strong></li>
+      <li>From Cancún airport, take a shared transfer or taxi to <strong>Playa del Carmen</strong>, then a passenger ferry to Cozumel (approx. 45 min crossing)</li>
+    </ul>
+
+    <p><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--green);">Ground &amp; Ferry Transfers</strong></p>
+    <p>We are working with a travel agent who can coordinate ground transfers from both CZM and CUN airports directly to the resort. Details and booking information will be included with your invitation.</p>
+  </div>
+</section>
+
+
+<!-- WAVE 4 -->
+<div class="wave-divider flip">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 56, 360 8, 540 32 C720 56, 900 8, 1080 32 C1260 56, 1380 16, 1440 32 L1440 0 L0 0 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== DRESS CODE ===================== -->
+<section id="dresscode">
+  <span class="section-label">Attire</span>
+  <h2 class="section-heading">Dressed for <em>Paradise</em></h2>
+  <div class="section-body">
+    <p>Cozumel in June is warm and beautiful — we want you to be comfortable and to feel wonderful. Here's how we're envisioning the weekend:</p>
+    <div class="dress-badges">
+      <div class="dress-badge">
+        <span class="db-label">Welcome Events</span>
+        <span class="db-title">Breezy Coastal Resort</span>
+        <p>Think sundresses, linen shirts, resort wear, and sandals. Light, easy, and island-ready.</p>
+      </div>
+      <div class="dress-badge">
+        <span class="db-label">Wedding Ceremony &amp; Reception</span>
+        <span class="db-title">Formal &amp; Festive Tropical</span>
+        <p>Elegant and celebratory — flowing gowns, suits or guayaberas in breathable fabrics. Vibrant color is warmly welcomed.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.4rem;">We suggest leaving stilettos at home — the ceremony will be on a beautiful outdoor terrace. Wedge heels or block heels are your friend.</p>
+  </div>
+</section>
+
+
+<!-- WAVE 5 -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 8, 360 56, 540 32 C720 8, 900 56, 1080 32 C1260 8, 1380 48, 1440 32 L1440 64 L0 64 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== EXPLORE ===================== -->
+<section id="explore">
+  <span class="section-label">The Island</span>
+  <h2 class="section-heading">Explore <em>Cozumel</em></h2>
+  <div class="section-body">
+    <p>Cozumel is one of the world's great island destinations — make the most of your time here before and after the wedding.</p>
+    <div class="explore-grid">
+      <div class="explore-card">
+        <span class="ec-icon">🤿</span>
+        <span class="ec-title">Coral Reefs &amp; Diving</span>
+        <p>Cozumel sits on the Mesoamerican Barrier Reef — the second largest coral reef system in the world. World-class scuba and snorkeling await.</p>
+      </div>
+      <div class="explore-card">
+        <span class="ec-icon">🏖️</span>
+        <span class="ec-title">Beach Clubs</span>
+        <p>Spend a lazy afternoon at one of the island's gorgeous beach clubs — think crystal water, fresh ceviche, and cold drinks.</p>
+      </div>
+      <div class="explore-card">
+        <span class="ec-icon">💧</span>
+        <span class="ec-title">Cenotes</span>
+        <p>Swim in the otherworldly natural sinkholes of the Yucatán peninsula — fresh, crystal-clear water surrounded by jungle.</p>
+      </div>
+      <div class="explore-card">
+        <span class="ec-icon">🌅</span>
+        <span class="ec-title">Sunset Walks</span>
+        <p>San Miguel's waterfront promenade is perfect for a golden-hour stroll, local art galleries, and the best fish tacos you've ever had.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WAVE 6 -->
+<div class="wave-divider flip">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 56, 360 8, 540 32 C720 56, 900 8, 1080 32 C1260 56, 1380 16, 1440 32 L1440 0 L0 0 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== REGISTRY ===================== -->
+<section id="registry">
+  <span class="section-label">Registry</span>
+  <h2 class="section-heading">The Greatest <em>Gift</em></h2>
+  <div class="section-body">
+    <div class="quote-block">
+      <span class="flourish-text">Your presence in Cozumel is the greatest gift.</span>
+      <p>We know that traveling to be with us is a generous act of love in itself. No gift is necessary or expected.</p>
+    </div>
+    <p style="margin-top:1.4rem;">For those who would like to contribute to our life together, registry details will be shared closer to the wedding. Thank you, from the bottom of our hearts, for celebrating with us.</p>
+  </div>
+</section>
+
+
+<!-- WAVE 7 -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 8, 360 56, 540 32 C720 8, 900 56, 1080 32 C1260 8, 1380 48, 1440 32 L1440 64 L0 64 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== PHOTO ALBUM ===================== -->
+<section id="photos">
+  <span class="section-label">Photo Album</span>
+  <h2 class="section-heading">Engagement <em>Photos</em></h2>
+  <div class="section-body">
+    <p>Our engagement photos are coming soon — check back here as we get closer to the big day.</p>
+    <div class="photo-grid">
+      <!-- Photo placeholders -->
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2z" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#2D4A32" opacity="0.5"/>
+          <path d="M21 15l-5-5L5 21" stroke="#2D4A32" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span>Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WAVE 8 -->
+<div class="wave-divider flip">
+  <svg viewBox="0 0 1440 64" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 32 C180 56, 360 8, 540 32 C720 56, 900 8, 1080 32 C1260 56, 1380 16, 1440 32 L1440 0 L0 0 Z" fill="#2D4A32"/>
+  </svg>
+</div>
+
+
+<!-- ===================== RSVP ===================== -->
+<section id="rsvp">
+  <span class="section-label">Reply</span>
+  <h2 class="section-heading">Join Us in <em>Cozumel</em></h2>
+  <span class="rsvp-deadline">Kindly respond by April 1, 2027</span>
+  <div class="rsvp-form">
+    <p style="font-size:0.95rem; color:var(--muted); text-align:center; max-width:380px; line-height:1.7;">Enter the access code from your invitation to view your RSVP details and confirm your attendance.</p>
+    <div class="rsvp-input-group">
+      <input type="text" placeholder="Enter your invitation code" maxlength="12" />
+      <button type="button">Go</button>
+    </div>
+    <p class="rsvp-hint">Didn't receive a code? Contact us at <a href="mailto:carlaandpablo@gmail.com" style="color:var(--magenta); text-decoration:none;">carlaandpablo@gmail.com</a></p>
+  </div>
+</section>
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <span class="footer-names">Carla &amp; Pablo</span>
+  <a class="footer-url" href="https://carlaandpablo.com">carlaandpablo.com</a>
+  <div class="footer-divider"></div>
+  <p class="footer-fine">June 19, 2027 &nbsp;·&nbsp; Cozumel, Mexico &nbsp;·&nbsp; Dreams Cozumel Cape Resort &amp; Spa</p>
+</footer>
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // --- Nav scroll opacity ---
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  // --- Intersection Observer: fade-in sections ---
+  const sections = document.querySelectorAll('section:not(#hero)');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  sections.forEach(s => observer.observe(s));
+
+  // --- Hero section: always visible ---
+  document.getElementById('hero').classList.add('visible');
+</script>
+
+</body>
+</html>

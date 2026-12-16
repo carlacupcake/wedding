@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carla & Pablo — June 19, 2027 · Cozumel</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Cormorant+Garamond:ital,wght@1,300&family=Dancing+Script:wght@600&family=Montserrat:wght@300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       CSS RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep-ocean:   #1B3A4B;
+      --midnight:     #0D2233;
+      --warm-linen:   #E8E0D5;
+      --cream:        #F5F0E8;
+      --orange:       #E8831A;
+      --cobalt:       #2255A4;
+      --magenta:      #C4176A;
+      --forest:       #2D4A32;
+      --muted:        #5A504A;
+      --wave1:        rgba(27, 108, 168, 0.40);
+      --wave2:        rgba(34,  85, 164, 0.30);
+      --wave3:        rgba(58, 143, 181, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--warm-linen);
+      color: var(--muted);
+      overflow-x: hidden;
+    }
+
+    /* =====================================================
+       STICKY NAV
+    ===================================================== */
+    #site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+      background: transparent;
+    }
+    #site-nav.scrolled {
+      background: rgba(232, 224, 213, 0.95);
+      box-shadow: 0 1px 20px rgba(13, 34, 51, 0.12);
+    }
+    #site-nav .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15rem;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.4s;
+      letter-spacing: 0.03em;
+    }
+    #site-nav.scrolled .nav-brand { color: var(--deep-ocean); }
+
+    #site-nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    #site-nav ul a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.85);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    #site-nav ul a:hover { color: var(--orange); }
+    #site-nav.scrolled ul a { color: var(--muted); }
+    #site-nav.scrolled ul a:hover { color: var(--orange); }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    #hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(175deg, var(--midnight) 0%, #112840 40%, var(--deep-ocean) 100%);
+      overflow: hidden;
+    }
+
+    /* Star field */
+    #stars-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 60%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 2rem;
+      /* pushed up slightly so wave canvas doesn't overlap */
+      margin-bottom: 180px;
+    }
+
+    .hero-date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.70);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+
+    .hero-names {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(3.2rem, 7vw, 5.2rem);
+      color: var(--cream);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease 0.55s forwards;
+    }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.6rem auto;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 1.0s forwards;
+    }
+    .hero-rule::before,
+    .hero-rule::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 1px;
+      background: rgba(232, 131, 26, 0.55);
+    }
+
+    .hero-location {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: rgba(245, 240, 232, 0.88);
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.9s ease 1.2s forwards;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.68rem;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      padding: 0.85rem 2.4rem;
+      text-decoration: none;
+      transition: background 0.28s, color 0.28s;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 1.55s forwards;
+    }
+    .hero-cta:hover {
+      background: var(--orange);
+      color: var(--midnight);
+    }
+
+    /* Wave canvas at bottom of hero */
+    #wave-canvas {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 160px;
+      z-index: 2;
+      display: block;
+    }
+
+    /* Linen gradient overlay at very bottom of hero to blend into content */
+    .hero-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--warm-linen));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       SECTION SHARED
+    ===================================================== */
+    .content-wrap {
+      background: var(--warm-linen);
+      position: relative;
+    }
+
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem 4rem;
+      position: relative;
+    }
+
+    .section-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-rule::before,
+    .section-rule::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: rgba(232, 131, 26, 0.5);
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-align: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      color: var(--deep-ocean);
+      text-align: center;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.85;
+      color: var(--muted);
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section-body p + p { margin-top: 1.1rem; }
+
+    /* Section divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 0;
+      padding: 0.5rem 0;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 280px;
+      height: 1px;
+      background: rgba(90, 80, 74, 0.18);
+    }
+
+    /* =====================================================
+       SCROLL FADE-IN
+    ===================================================== */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================
+       KEYFRAMES
+    ===================================================== */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* =====================================================
+       INFO GRID (Accommodations, Getting Here, etc.)
+    ===================================================== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 3rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+    @media (max-width: 600px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    .info-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+    .info-item p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.08rem;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       RSVP FORM
+    ===================================================== */
+    #rsvp { background: var(--warm-linen); }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      margin-top: 2rem;
+    }
+    .rsvp-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.75;
+    }
+    .rsvp-input {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid rgba(90, 80, 74, 0.35);
+      background: transparent;
+      color: var(--deep-ocean);
+      padding: 0.85rem 2rem;
+      width: 300px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .rsvp-input:focus { border-color: var(--orange); }
+    .rsvp-input::placeholder { color: rgba(90, 80, 74, 0.45); }
+
+    .rsvp-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      padding: 0.85rem 2.6rem;
+      cursor: pointer;
+      transition: background 0.28s, color 0.28s;
+    }
+    .rsvp-btn:hover {
+      background: transparent;
+      color: var(--orange);
+    }
+
+    .rsvp-deadline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--muted);
+      opacity: 0.7;
+      margin-top: 0.4rem;
+    }
+
+    /* =====================================================
+       REGISTRY & EXPLORE
+    ===================================================== */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      .explore-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .explore-grid { grid-template-columns: 1fr; }
+    }
+    .explore-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border: 1px solid rgba(90, 80, 74, 0.13);
+      background: rgba(245, 240, 232, 0.5);
+    }
+    .explore-item .explore-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .explore-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+    .explore-item p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       PHOTO ALBUM PLACEHOLDER
+    ===================================================== */
+    .photo-placeholder {
+      width: 100%;
+      max-width: 640px;
+      margin: 2rem auto 0;
+      aspect-ratio: 16 / 7;
+      background: linear-gradient(135deg, #1B3A4B22, #2255A415);
+      border: 1px dashed rgba(90, 80, 74, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .photo-placeholder span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    /* =====================================================
+       BOTANICAL CORNER ACCENTS (SVG inline)
+    ===================================================== */
+    .botanical-tr {
+      position: absolute;
+      top: 2rem;
+      right: 1.5rem;
+      opacity: 0.22;
+      pointer-events: none;
+      width: 90px;
+    }
+    .botanical-bl {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.2rem;
+      opacity: 0.18;
+      pointer-events: none;
+      width: 80px;
+      transform: scaleX(-1) rotate(15deg);
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer {
+      background: var(--deep-ocean);
+      color: var(--cream);
+      text-align: center;
+      padding: 4.5rem 2rem 3rem;
+    }
+    .footer-names {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+    .footer-details {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.65rem;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.55);
+      margin-bottom: 1.5rem;
+    }
+    .footer-url {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+    }
+    .footer-url:hover { text-decoration: underline; }
+    .footer-rule {
+      width: 60px;
+      height: 1px;
+      background: rgba(245, 240, 232, 0.2);
+      margin: 1.8rem auto 1.5rem;
+    }
+    .footer-fine {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: rgba(245, 240, 232, 0.35);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       STICKY NAV
+  ===================================================== -->
+  <nav id="site-nav">
+    <a class="nav-brand" href="#hero">Carla &amp; Pablo</a>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#accommodations">Stay</a></li>
+      <li><a href="#getting-here">Travel</a></li>
+      <li><a href="#dress-code">Dress</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+  <section id="hero">
+    <!-- Stars -->
+    <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+    <!-- Center content -->
+    <div class="hero-content">
+      <p class="hero-date">June 19, 2027</p>
+      <h1 class="hero-names">Carla &amp; Pablo</h1>
+
+      <!-- Thin rule with floral SVG -->
+      <div class="hero-rule">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Simple orchid bud icon in orange -->
+          <ellipse cx="11" cy="7" rx="2.5" ry="4.5" fill="none" stroke="#E8831A" stroke-width="1"/>
+          <ellipse cx="6.5" cy="11" rx="4.5" ry="2" fill="none" stroke="#E8831A" stroke-width="1" transform="rotate(-30 6.5 11)"/>
+          <ellipse cx="15.5" cy="11" rx="4.5" ry="2" fill="none" stroke="#E8831A" stroke-width="1" transform="rotate(30 15.5 11)"/>
+          <circle cx="11" cy="11" r="2" fill="#E8831A" opacity="0.6"/>
+          <line x1="11" y1="13" x2="11" y2="21" stroke="#E8831A" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <p class="hero-location">Cozumel, Mexico</p>
+      <a href="#rsvp" class="hero-cta">Enter Your RSVP Code</a>
+    </div>
+
+    <!-- Wave canvas -->
+    <canvas id="wave-canvas" aria-hidden="true"></canvas>
+
+    <!-- Gradient blend into linen -->
+    <div class="hero-fade"></div>
+  </section>
+
+  <!-- =====================================================
+       CONTENT SECTIONS
+  ===================================================== -->
+  <div class="content-wrap">
+
+    <!-- ---- ABOUT ---- -->
+    <section id="about">
+      <!-- Orchid accent top-right -->
+      <svg class="botanical-tr" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M60 170 C60 140 55 100 40 70 C30 50 15 35 5 10" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+        <ellipse cx="40" cy="70" rx="18" ry="8" fill="#2D4A32" opacity="0.5" transform="rotate(-25 40 70)"/>
+        <ellipse cx="60" cy="45" rx="14" ry="6" fill="#2D4A32" opacity="0.4" transform="rotate(10 60 45)"/>
+        <ellipse cx="22" cy="52" rx="16" ry="7" fill="#2D4A32" opacity="0.35" transform="rotate(-45 22 52)"/>
+        <ellipse cx="75" cy="90" rx="20" ry="6" fill="#2D4A32" opacity="0.3" transform="rotate(15 75 90)"/>
+        <ellipse cx="50" cy="25" rx="10" ry="5" fill="#2D4A32" opacity="0.4" transform="rotate(-10 50 25)"/>
+        <circle cx="40" cy="68" r="4" fill="#E8831A" opacity="0.5"/>
+        <circle cx="60" cy="43" r="3" fill="#C4176A" opacity="0.4"/>
+      </svg>
+
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Our Story</p>
+      <h2 class="section-title fade-in-up">Together at Last,<br>Under Caribbean Stars</h2>
+      <div class="section-body fade-in-up">
+        <p>After five years together and getting engaged in Paris, we cannot wait to bring our family and friends from the U.S., Mexico, and beyond together on the island of Cozumel.</p>
+        <p>We are so grateful you are part of this chapter — and cannot imagine celebrating without you.</p>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M2 12 Q5 7 10 10 Q15 13 18 8" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.6"/>
+        <path d="M1 15 Q5 10 10 13 Q15 16 19 11" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- ---- ACCOMMODATIONS ---- -->
+    <section id="accommodations">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Where to Stay</p>
+      <h2 class="section-title fade-in-up">Dreams Cozumel<br>Cape Resort &amp; Spa</h2>
+      <div class="section-body fade-in-up">
+        <p>Our wedding celebration will take place entirely at Dreams Cozumel Cape Resort &amp; Spa — a stunning all-inclusive resort perched on the southern tip of the island.</p>
+        <p>We have reserved a room block for our guests. Booking details and group rates will be shared here soon. We encourage you to book early as availability is limited.</p>
+        <p><em style="color: var(--orange); font-style: normal; font-family: 'Montserrat', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;">Room block details to follow</em></p>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="8,1 9.5,6 15,6 10.5,9.5 12,15 8,11.5 4,15 5.5,9.5 1,6 6.5,6" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- ---- GETTING HERE ---- -->
+    <section id="getting-here">
+      <!-- Palm frond bottom-left -->
+      <svg class="botanical-bl" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 150 C20 120 35 90 60 60 C80 38 100 20 115 5" stroke="#2D4A32" stroke-width="1.5" fill="none"/>
+        <path d="M60 60 C45 45 20 40 5 30" stroke="#2D4A32" stroke-width="1" fill="none" opacity="0.6"/>
+        <path d="M75 45 C65 25 55 10 50 2" stroke="#2D4A32" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M45 80 C25 75 10 65 2 55" stroke="#2D4A32" stroke-width="1" fill="none" opacity="0.5"/>
+        <ellipse cx="60" cy="60" rx="8" ry="4" fill="#2D4A32" opacity="0.3" transform="rotate(45 60 60)"/>
+        <ellipse cx="75" cy="45" rx="6" ry="3" fill="#2D4A32" opacity="0.3" transform="rotate(60 75 45)"/>
+      </svg>
+
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Getting Here</p>
+      <h2 class="section-title fade-in-up">Finding Your Way<br>to the Island</h2>
+      <div class="info-grid fade-in-up">
+        <div class="info-item">
+          <h4>Flying into CZM</h4>
+          <p>Cozumel International Airport (CZM) offers connecting flights via Houston (IAH), Dallas (DFW), and Mexico City (MEX). The most seamless option — a short taxi ride to the resort.</p>
+        </div>
+        <div class="info-item">
+          <h4>Flying into Cancún (CUN)</h4>
+          <p>Nonstop flights available from San José (SJC), San Francisco (SFO), Dallas (DFW), and Houston (IAH). From CUN, ground transfers to the ferry at Playa del Carmen, then on to Cozumel.</p>
+        </div>
+        <div class="info-item">
+          <h4>Ground Transfers</h4>
+          <p>Our travel agent will coordinate group transfer options. Details will be provided closer to the date — stay tuned.</p>
+        </div>
+        <div class="info-item">
+          <h4>On the Island</h4>
+          <p>Once in Cozumel, the resort is a short ride from the airport or ferry pier. Taxis and rideshares are readily available throughout the island.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 9 Q4 4 10 7 Q16 10 20 5" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M0 12 Q4 7 10 10 Q16 13 20 8" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- ---- DRESS CODE ---- -->
+    <section id="dress-code">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Attire</p>
+      <h2 class="section-title fade-in-up">What to Wear</h2>
+      <div class="info-grid fade-in-up" style="max-width:600px; margin: 2rem auto 0;">
+        <div class="info-item" style="text-align:center;">
+          <h4>Welcome Events</h4>
+          <p>Breezy coastal resort. Think linen, sundresses, light layers — effortless and relaxed.</p>
+        </div>
+        <div class="info-item" style="text-align:center;">
+          <h4>The Wedding</h4>
+          <p>Formal / Festive Tropical. Floor-length gowns, suits or guayabera — elegant with a nod to the tropics.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="8,1 9.5,6 15,6 10.5,9.5 12,15 8,11.5 4,15 5.5,9.5 1,6 6.5,6" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- ---- EXPLORE COZUMEL ---- -->
+    <section id="explore">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">The Island</p>
+      <h2 class="section-title fade-in-up">Explore Cozumel</h2>
+      <div class="section-body fade-in-up">
+        <p>Cozumel is one of the world's great dive and snorkel destinations. Make a week of it.</p>
+      </div>
+      <div class="explore-grid fade-in-up">
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="16" cy="22" rx="12" ry="5" stroke="#2255A4" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <path d="M4 18 Q8 12 16 15 Q24 18 28 12" stroke="#2255A4" stroke-width="1.2" fill="none"/>
+              <circle cx="16" cy="10" r="4" stroke="#E8831A" stroke-width="1.2" fill="none"/>
+            </svg>
+          </span>
+          <h4>Coral Reefs</h4>
+          <p>Palancar and Colombia reefs — among the most spectacular in the Western Hemisphere.</p>
+        </div>
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="16" r="10" stroke="#2255A4" stroke-width="1.2" fill="none" opacity="0.4"/>
+              <path d="M16 6 L16 10 M16 22 L16 26 M6 16 L10 16 M22 16 L26 16" stroke="#E8831A" stroke-width="1.2"/>
+              <circle cx="16" cy="16" r="4" fill="#E8831A" opacity="0.3"/>
+            </svg>
+          </span>
+          <h4>Snorkel &amp; Scuba</h4>
+          <p>Crystal-clear Caribbean visibility. Drift dives, beginner reefs, and world-class walls await.</p>
+        </div>
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 26 L10 10 L16 20 L22 8 L26 26" stroke="#2D4A32" stroke-width="1.2" fill="none"/>
+              <circle cx="16" cy="20" r="2.5" fill="#E8831A" opacity="0.5"/>
+            </svg>
+          </span>
+          <h4>Beach Clubs</h4>
+          <p>Laze on pristine shores, sip cocktails, and watch the turquoise water sparkle all afternoon.</p>
+        </div>
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="16" r="11" stroke="#2255A4" stroke-width="1.2" fill="none" opacity="0.3"/>
+              <path d="M8 20 Q12 14 16 18 Q20 22 24 14" stroke="#2D4A32" stroke-width="1.2" fill="none"/>
+            </svg>
+          </span>
+          <h4>Cenotes</h4>
+          <p>Sacred freshwater sinkholes tucked into the jungle — an otherworldly swim you won't forget.</p>
+        </div>
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="10" r="6" stroke="#E8831A" stroke-width="1.2" fill="none"/>
+              <path d="M6 26 Q16 18 26 26" stroke="#E8831A" stroke-width="1.2" fill="none" opacity="0.4"/>
+              <line x1="16" y1="4" x2="16" y2="2" stroke="#E8831A" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <h4>Sunset Walks</h4>
+          <p>San Miguel's Malecón at golden hour — the perfect end to any island day.</p>
+        </div>
+        <div class="explore-item">
+          <span class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="20" height="16" rx="2" stroke="#2D4A32" stroke-width="1.2" fill="none"/>
+              <path d="M6 14 L26 14" stroke="#E8831A" stroke-width="1" opacity="0.5"/>
+              <path d="M11 14 L11 24" stroke="#E8831A" stroke-width="1" opacity="0.3"/>
+              <path d="M16 14 L16 24" stroke="#E8831A" stroke-width="1" opacity="0.3"/>
+              <path d="M21 14 L21 24" stroke="#E8831A" stroke-width="1" opacity="0.3"/>
+            </svg>
+          </span>
+          <h4>Local Cuisine</h4>
+          <p>Fresh ceviche, tacos al pastor, and micheladas — Cozumel's food scene is a destination in itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 9 Q4 4 10 7 Q16 10 20 5" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M0 12 Q4 7 10 10 Q16 13 20 8" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- ---- REGISTRY ---- -->
+    <section id="registry">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Registry</p>
+      <h2 class="section-title fade-in-up">Your Presence<br>is Our Gift</h2>
+      <div class="section-body fade-in-up">
+        <p>Traveling to Cozumel to celebrate with us is the greatest gift we could ask for. If you would like to give something more, registry details will be shared here soon.</p>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="8,1 9.5,6 15,6 10.5,9.5 12,15 8,11.5 4,15 5.5,9.5 1,6 6.5,6" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- ---- PHOTO ALBUM ---- -->
+    <section id="photos">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">Our Photos</p>
+      <h2 class="section-title fade-in-up">Photo Album</h2>
+      <div class="photo-placeholder fade-in-up">
+        <svg width="36" height="28" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="26" rx="2" stroke="#5A504A" stroke-width="1" opacity="0.3"/>
+          <circle cx="13" cy="11" r="4" stroke="#5A504A" stroke-width="1" opacity="0.3"/>
+          <path d="M1 22 L10 14 L17 20 L24 13 L35 22" stroke="#5A504A" stroke-width="1" opacity="0.3" fill="none"/>
+        </svg>
+        <span>Photos coming soon</span>
+      </div>
+    </section>
+
+    <div class="section-divider fade-in-up">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 9 Q4 4 10 7 Q16 10 20 5" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M0 12 Q4 7 10 10 Q16 13 20 8" stroke="#E8831A" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- ---- RSVP ---- -->
+    <section id="rsvp">
+      <div class="section-rule fade-in-up"></div>
+      <p class="section-label fade-in-up">RSVP</p>
+      <h2 class="section-title fade-in-up">Will You Join Us?</h2>
+      <div class="section-body fade-in-up">
+        <p>Enter your personal RSVP code — found on your invitation — to access your RSVP form and meal selections.</p>
+      </div>
+      <div class="rsvp-form fade-in-up">
+        <span class="rsvp-hint">Your invitation code</span>
+        <input class="rsvp-input" type="text" placeholder="e.g. BECKER-04" autocomplete="off" spellcheck="false" />
+        <button class="rsvp-btn" type="button" onclick="handleRsvp(event)">Find My RSVP</button>
+        <p class="rsvp-deadline">Kindly respond by April 1, 2027</p>
+      </div>
+    </section>
+
+  </div><!-- .content-wrap -->
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+  <footer>
+    <div class="footer-names">Carla &amp; Pablo</div>
+    <div class="footer-details">June 19, 2027 &nbsp;·&nbsp; Cozumel, Mexico</div>
+    <a class="footer-url" href="https://carlaandpablo.com" target="_blank" rel="noopener">carlaandpablo.com</a>
+    <div class="footer-rule"></div>
+    <p class="footer-fine">Dreams Cozumel Cape Resort &amp; Spa &nbsp;·&nbsp; 4:00 PM</p>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+  <script>
+    'use strict';
+
+    /* ---- NAV SCROLL TRANSITION ---- */
+    (function () {
+      const nav = document.getElementById('site-nav');
+      const heroEl = document.getElementById('hero');
+
+      function onScroll() {
+        const heroBottom = heroEl.getBoundingClientRect().bottom;
+        if (heroBottom <= 80) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    /* ---- STAR FIELD CANVAS ---- */
+    (function () {
+      const canvas = document.getElementById('stars-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width  = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        buildStars();
+      }
+
+      function buildStars() {
+        stars = [];
+        const count = Math.floor((canvas.width * canvas.height) / 5500);
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x:       Math.random() * canvas.width,
+            y:       Math.random() * canvas.height,
+            r:       Math.random() * 1.1 + 0.3,
+            alpha:   Math.random() * 0.55 + 0.15,
+            dAlpha:  (Math.random() * 0.003 + 0.0005) * (Math.random() < 0.5 ? 1 : -1),
+          });
+        }
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.alpha += s.dAlpha;
+          if (s.alpha > 0.72 || s.alpha < 0.08) s.dAlpha *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 240, 232, ${s.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawStars);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      drawStars();
+    })();
+
+    /* ---- WAVE CANVAS ANIMATION ---- */
+    (function () {
+      const canvas = document.getElementById('wave-canvas');
+      const ctx    = canvas.getContext('2d');
+      let W, H;
+      let t = 0;
+
+      const waves = [
+        // { color, alpha, amplitude, period, speed, phaseOffset }
+        { r: 27,  g: 108, b: 168, alpha: 0.40, amp: 25, period: 600, speed: 0.0008, phase: 0        },
+        { r: 34,  g:  85, b: 164, alpha: 0.30, amp: 18, period: 400, speed: 0.0014, phase: Math.PI * 0.7  },
+        { r: 58,  g: 143, b: 181, alpha: 0.25, amp: 12, period: 300, speed: 0.0022, phase: Math.PI * 1.4  },
+      ];
+
+      function resize() {
+        W = canvas.offsetWidth;
+        H = canvas.offsetHeight || 160;
+        canvas.width  = W;
+        canvas.height = H;
+      }
+
+      function drawWave(wave, now) {
+        const { r, g, b, alpha, amp, period, speed, phase } = wave;
+        const midY = H * 0.45;
+
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+
+        for (let x = 0; x <= W; x += 2) {
+          const y = midY + amp * Math.sin((x / period) * Math.PI * 2 - now * speed * 1000 + phase);
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(W, H);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, midY - amp, 0, H);
+        grad.addColorStop(0,   `rgba(${r},${g},${b},${alpha})`);
+        grad.addColorStop(0.7, `rgba(${r},${g},${b},${alpha * 0.6})`);
+        grad.addColorStop(1,   `rgba(232,224,213,0)`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      function drawLinen() {
+        // Overlay: blend bottom of canvas into linen content
+        const grad = ctx.createLinearGradient(0, H * 0.6, 0, H);
+        grad.addColorStop(0, 'rgba(232,224,213,0)');
+        grad.addColorStop(1, 'rgba(232,224,213,1)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      function animate(now) {
+        t = now;
+        ctx.clearRect(0, 0, W, H);
+
+        // Dark gradient base so waves blend with hero background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, 'rgba(13,34,51,0)');
+        bgGrad.addColorStop(0.5, 'rgba(27,58,75,0.15)');
+        bgGrad.addColorStop(1, 'rgba(232,224,213,0)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        for (const wave of waves) {
+          drawWave(wave, now);
+        }
+
+        drawLinen();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(animate);
+    })();
+
+    /* ---- INTERSECTION OBSERVER FADE-IN-UP ---- */
+    (function () {
+      const els = document.querySelectorAll('.fade-in-up');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      els.forEach((el) => obs.observe(el));
+    })();
+
+    /* ---- RSVP MOCK HANDLER ---- */
+    function handleRsvp(e) {
+      const input = document.querySelector('.rsvp-input');
+      const val   = (input.value || '').trim();
+      if (!val) {
+        input.style.borderColor = '#C4176A';
+        input.placeholder = 'Please enter your code';
+        setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'e.g. BECKER-04'; }, 2200);
+        return;
+      }
+      const btn = e.currentTarget;
+      btn.textContent = 'Searching…';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Find My RSVP';
+        btn.disabled = false;
+        const notice = document.createElement('p');
+        notice.style.cssText = 'font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1rem;color:#2D4A32;margin-top:0.5rem;';
+        notice.textContent = 'RSVP portal opens soon — check back closer to the date!';
+        const existing = document.querySelector('.rsvp-notice');
+        if (existing) existing.remove();
+        notice.className = 'rsvp-notice';
+        btn.parentNode.insertBefore(notice, btn.nextSibling);
+        setTimeout(() => notice && notice.remove(), 4000);
+      }, 900);
+    }
+  </script>
+</body>
+</html>
