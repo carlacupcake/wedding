@@ -140,7 +140,7 @@ EXPLORE = {
         "Spend the day at one of <strong>Carla &amp; Pablo’s favorites</strong> – "
         "<a href=\"https://www.xcaret.com/en/\" target=\"_blank\" rel=\"noopener\">Xcaret</a>! "
         "Take the ferry to Playa del Carmen and get picked up by a bus that takes you "
-        "directly to the park",
+        "directly to the park. The hotel concierge can help you book it",
         "If you are <strong>scuba</strong> certified, consider diving the Palancar Reef System, "
         "Santa Rosa Wall, Punta Sur, or Paso de Cedral",
     ],
@@ -212,9 +212,15 @@ RSVP = {
         "choose": "Please choose…",
         "other": "Other:",
         "unsupported": "please answer this one in Google Forms (link below).",
-        # Added automatically under any phone-number question in the Google Form.
-        "phone_hint": "Please start with the country code, e.g. +1 or +52",
-        "phone_placeholder": "+1 555 123 4567",
+        # The country-code hint follows the language of the *Google Form* the questions come
+        # from (keyed by the Guest List's "Preferred Language"), not the site language, so
+        # this block is identical in en.py and es.py.
+        "form_phone": {
+            "English": {"hint": "Please start with the country code, e.g. +1 or +52",
+                        "placeholder": "+1 555 123 4567"},
+            "Spanish": {"hint": "Por favor, empiece con la clave del país, p. ej. +52 o +1",
+                        "placeholder": "+52 55 1234 5678"},
+        },
         "phone_invalid": "Please start the phone number with the country code, e.g. +1 or +52.",
         "required_note": "* Required",
         "missing_required": "Please answer the highlighted questions.",

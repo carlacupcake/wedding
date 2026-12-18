@@ -116,13 +116,14 @@
     }
     if (q.type === "text" || q.type === "paragraph") {
       var phone = q.type === "text" && isPhoneQuestion(q);
-      if (phone && !/country code|c[oó]digo|\+1|\+52/i.test(q.title + " " + (q.help || ""))) {
-        help = '<span class="q-help" id="' + id + '-help">' + esc(q.help ? q.help + " " + s.phone_hint : s.phone_hint) + "</span>";
+      var formPhone = phoneStrings();
+      if (phone && !/country code|c[oó]digo|clave|\+1|\+52/i.test(q.title + " " + (q.help || ""))) {
+        help = '<span class="q-help" id="' + id + '-help">' + esc(q.help ? q.help + " " + formPhone.hint : formPhone.hint) + "</span>";
         describedBy = ' aria-describedby="' + id + '-help"';
       }
       var control = phone
         ? '<input type="tel" inputmode="tel" autocomplete="tel" id="' + id + '" name="' + q.id + '" value="' + esc(value || "") +
-          '" placeholder="' + esc(s.phone_placeholder) + '" maxlength="40"' + required + describedBy + ">"
+          '" placeholder="' + esc(formPhone.placeholder) + '" maxlength="40"' + required + describedBy + ">"
         : q.type === "text"
         ? '<input type="text" id="' + id + '" name="' + q.id + '" value="' + esc(value || "") + '" maxlength="2000"' + required + describedBy + ">"
         : '<textarea id="' + id + '" name="' + q.id + '" rows="3" maxlength="2000"' + required + describedBy + ">" + esc(value || "") + "</textarea>";
@@ -177,6 +178,12 @@
       '<span class="q-question">' + esc(parts.question) + req + "</span>";
   }
 
+  // Country-code hint in the language of the Google Form the questions came from.
+  function phoneStrings() {
+    var byForm = s.form_phone || {};
+    var formLang = current && current.data && current.data.language;
+    return byForm[formLang] || byForm[cfg.lang === "es" ? "Spanish" : "English"] || { hint: "", placeholder: "" };
+  }
   function isPhoneQuestion(q) { return /phone|tel[eé]fono/i.test(q.title); }
   // "+" then a country code, then at least 6 more digits (spaces, dashes, dots, brackets ok).
   function looksInternational(v) { return /^\+\d/.test(v) && v.replace(/\D/g, "").length >= 8; }
