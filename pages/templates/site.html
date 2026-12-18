@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{# Main site (slides 7–18). All copy comes from website/content/<lang>.py. #}
+{% block body %}
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#venue">{{ t.brand | safe }}</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">{{ t.menu_label }}</button>
+  <ul class="nav-links" id="nav-links">
+    {% for id, label in t.nav %}
+    <li><a href="#{{ id }}"{% if id == 'rsvp' %} class="nav-rsvp"{% endif %}>{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+</header>
+
+<main>
+  {# ---------- Venue + Events share the floral ornaments (slides 7–8) ---------- #}
+  <div class="florals-wrap">
+    <div class="florals" aria-hidden="true">
+      <img class="floral-arch" src="{{ root }}static/img/floral-arch.webp" alt="" width="839" height="1207">
+      <img class="floral-corner" src="{{ root }}static/img/floral-corner.webp" alt="" width="800" height="1494">
+    </div>
+
+    <section class="section reveal" id="venue">
+      <h2 class="section-heading">{{ t.venue.heading }}</h2>
+      <p class="venue-name">{{ t.venue.name | safe }}</p>
+      <p class="body">{{ t.venue.address | safe }}</p>
+      <p class="body">{{ t.venue.link_intro }} <a href="{{ t.venue.link_url }}" target="_blank" rel="noopener">{{ t.venue.link_text }}</a></p>
+    </section>
+
+    <section class="section reveal" id="events">
+      <h2 class="section-heading">{{ t.events.heading }}</h2>
+      <div class="stack">
+        {% for e in t.events["items"] %}
+        <div class="event">
+          <p class="subheading">{{ e.title | safe }}</p>
+          <p class="body">{{ e.date | safe }}</p>
+          <p class="body">{{ e.place | safe }}</p>
+          <p class="body time">{{ e.time | safe }}</p>
+          {% if e.note %}<p class="small">{{ e.note | safe }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <section class="section reveal" id="travel">
+    <h2 class="section-heading">{{ t.travel.heading }}</h2>
+    <p class="lead">{{ t.travel.lead | safe }}</p>
+    <p class="body">{{ t.travel.body | safe }}</p>
+    <p class="small">{{ t.travel.note | safe }}</p>
+  </section>
+
+  <section class="section reveal" id="accommodations">
+    <h2 class="section-heading">{{ t.accommodations.heading }}</h2>
+    {% for p in t.accommodations.paragraphs %}<p class="body">{{ p | safe }}</p>{% endfor %}
+    <div class="ruled"><p class="note">{{ t.accommodations.room_block | safe }}</p></div>
+    <p class="body">{{ t.accommodations.adults_only | safe }}</p>
+    <div class="callout">
+      {% for p in t.accommodations.notice %}<p class="small">{{ p | safe }}</p>{% endfor %}
+    </div>
+  </section>
+
+  <section class="section reveal" id="dress-code">
+    <h2 class="section-heading">{{ t.dress_code.heading }}</h2>
+    <div class="stack">
+      {% for d in t.dress_code["items"] %}
+      <div class="dress">
+        <p class="subheading">{{ d.event | safe }}</p>
+        <p class="style">{{ d.style | safe }}</p>
+        <p class="details">{{ d.details | safe }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section reveal" id="explore">
+    <h2 class="section-heading">{{ t.explore.heading }}</h2>
+    {% for p in t.explore.intro %}<p class="body">{{ p | safe }}</p>{% endfor %}
+    <img class="divider-sun" src="{{ root }}static/img/divider-sun.webp" alt="" width="1300" height="110">
+    <ul class="explore-list">
+      {% for item in t.explore["items"] %}<li>{{ item | safe }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="section reveal" id="registry">
+    <h2 class="section-heading">{{ t.registry.heading }}</h2>
+    <div class="ruled">
+      <p class="subheading">{{ t.registry.tagline | safe }}</p>
+      <p class="note">{{ t.registry.subline | safe }}</p>
+    </div>
+    {% for p in t.registry.paragraphs %}<p class="body">{{ p | safe }}</p>{% endfor %}
+    <p class="body">{{ t.registry.contribute | safe }}</p>
+    <p class="registry-gift">
+      {% if stripe_gift_link %}
+      <a class="btn" href="{{ stripe_gift_link }}" target="_blank" rel="noopener">{{ t.registry.gift_button }}<span class="visually-hidden"> ({{ t.registry.gift_button_note }})</span></a>
+      {% else %}
+      {# No Payment Link yet (STRIPE_GIFT_LINK in website/app.py): show the button, inactive. #}
+      <span class="btn btn-disabled" aria-disabled="true">{{ t.registry.gift_button }}</span>
+      <span class="gift-soon">{{ t.registry.gift_coming_soon }}</span>
+      {% endif %}
+    </p>
+  </section>
+
+  <section class="section photos-section reveal" id="photos">
+    <h2 class="section-heading">{{ t.photos.heading }}</h2>
+    <div class="carousel" id="carousel" tabindex="0" role="region" aria-label="{{ t.photos.carousel_label }}">
+      <div class="carousel-track">
+        {% for file, w, h in photos %}
+        <img src="{{ root }}static/img/photos/{{ file }}" width="{{ w }}" height="{{ h }}" alt="{{ t.photos.alts[loop.index0] }}" loading="lazy" decoding="async" draggable="false">
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" id="rsvp">
+    <h2 class="section-heading">{{ t.rsvp.heading }}</h2>
+    <p class="kicker">{{ t.rsvp.kicker | safe }}</p>
+    <p class="note">{{ t.rsvp.deadline | safe }}</p>
+    <p class="body">{{ t.rsvp.prompt | safe }}</p>
+    <form class="rsvp-field" id="rsvp-lookup" autocomplete="on">
+      <label class="visually-hidden" for="rsvp-code">{{ t.rsvp.prompt }}</label>
+      <input id="rsvp-code" name="code" type="text" placeholder="{{ t.rsvp.placeholder }}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required>
+      <button class="btn" type="submit">{{ t.rsvp.button }}</button>
+    </form>
+    <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+    <div id="rsvp-party"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-brand">{{ t.brand | safe }}</p>
+  <p class="footer-contact"><span>{{ t.footer.contact_label }}</span><a href="mailto:{{ t.footer.email }}">{{ t.footer.email }}</a></p>
+</footer>
+
+{# ---------- Welcome pop-up (slide 6) ---------- #}
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-names" hidden>
+  <div class="popup-card">
+    <button class="popup-close" type="button" data-popup-close aria-label="{{ t.popup.close_label }}"></button>
+    <p class="popup-names" id="popup-names"><span>{{ t.brand | safe }}</span><span class="year">{{ t.year }}</span></p>
+    <a class="btn" href="#rsvp" data-popup-close data-focus-rsvp>{{ t.popup.rsvp_button }}</a><br>
+    <a class="popup-update" href="#rsvp" data-popup-close data-focus-rsvp>{{ t.popup.update_link }}</a>
+  </div>
+</div>
+
+<script>
+  window.RSVP_CONFIG = {
+    lang: {{ lang | tojson }},
+    appsScriptUrl: {{ apps_script_url | tojson }},
+    strings: {{ t.rsvp.js | tojson }}
+  };
+</script>
+<script src="{{ root }}static/js/site.js" defer></script>
+<script src="{{ root }}static/js/rsvp.js" defer></script>
+{% endblock %}

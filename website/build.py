@@ -1,15 +1,25 @@
+"""Render the Flask site to static files in docs/ for GitHub Pages."""
+import shutil
 from pathlib import Path
+
+import content
 from app import app
 
-out_dir = Path("docs")
-out_dir.mkdir(exist_ok=True)
+out_dir = Path(__file__).parent / "docs"
+shutil.rmtree(out_dir, ignore_errors=True)
+out_dir.mkdir()
 
-with app.test_request_context("/"):
-    (out_dir / "index.html").write_text(app.full_dispatch_request().get_data(as_text=True), encoding="utf-8")
+pages = {"/": out_dir / "index.html"}
+pages.update({f"/{lang}/": out_dir / lang / "index.html" for lang in content.LANGUAGES})
 
-rsvp_dir = out_dir / "rsvp"
-rsvp_dir.mkdir(exist_ok=True)
-with app.test_request_context("/rsvp"):
-    (rsvp_dir / "index.html").write_text(app.full_dispatch_request().get_data(as_text=True), encoding="utf-8")
+client = app.test_client()
+for url, path in pages.items():
+    response = client.get(url)
+    if response.status_code != 200:
+        raise SystemExit(f"{url} returned {response.status_code}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(response.data)
+    print(f"Built {path.relative_to(out_dir.parent)}")
 
-print("Built static site into docs/index.html and docs/rsvp/index.html")
+shutil.copytree(Path(app.static_folder), out_dir / "static")
+print("Copied static/ into docs/static/")

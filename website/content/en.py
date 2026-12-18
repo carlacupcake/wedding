@@ -1,0 +1,234 @@
+"""English copy for carlaandpablo.com/en/.
+
+Every word on the main site lives in this file. To make the Spanish site, copy
+this file to es.py, translate the strings, and keep the keys/structure the same.
+
+Strings may contain simple inline HTML (<strong>, <em>, <a>, <sup>), which is
+rendered as-is. Plain text is fine everywhere.
+"""
+
+LANG = "en"
+
+META = {
+    "title": "Carla & Pablo · June 19, 2027 · Cozumel",
+    "description": "Join Carla and Pablo for their wedding at Dreams Cozumel Cape Resort & Spa, June 19, 2027.",
+}
+
+BRAND = "Carla &amp; Pablo"
+YEAR = "2027"
+
+# (section id, nav label). Order here is the order of the nav links.
+NAV = [
+    ("venue", "Venue"),
+    ("events", "Events"),
+    ("travel", "Travel"),
+    ("accommodations", "Accommodations"),
+    ("dress-code", "Dress Code"),
+    ("explore", "Explore"),
+    ("registry", "Registry"),
+    ("photos", "Photos"),
+    ("rsvp", "RSVP"),
+]
+MENU_LABEL = "Menu"
+
+POPUP = {
+    "rsvp_button": "RSVP",
+    "update_link": "Or click to update your RSVP",
+    "close_label": "Close",
+}
+
+VENUE = {
+    "heading": "Venue",
+    "name": "Dreams Cozumel Cape Resort &amp; Spa",
+    "address": "Carrera Costera Sur Km 12.9, 77600 Quintana Roo, Q.R., México",
+    "link_intro": "Explore rooms and amenities on",
+    "link_text": "World of Hyatt",
+    "link_url": "https://www.hyattinclusivecollection.com/en/resorts-hotels/dreams/mexico/cozumel-cape-resort-spa/",
+}
+
+EVENTS = {
+    "heading": "Events",
+    "items": [
+        {
+            "title": "Welcome Dinner",
+            "date": "June 18<sup>th</sup>",
+            "place": "Dreams Beachfront",
+            "time": "at 7 o’clock in the evening",
+            "note": "",
+        },
+        {
+            "title": "Wedding Ceremony",
+            "date": "June 19<sup>th</sup>",
+            "place": "Chapel Our Lady of Aranzazu",
+            "time": "at 4 o’clock in the afternoon",
+            "note": "Followed by a cocktail hour and reception",
+        },
+    ],
+}
+
+TRAVEL = {
+    "heading": "Travel",
+    "lead": "We highly recommend flying to<br>Cozumel International Airport (CZM)",
+    "body": (
+        "For guests arriving on June 17<sup>th</sup> or June 18<sup>th</sup> in the afternoon, "
+        "we will be chartering a private black car service to transport guests from the "
+        "airport to the resort (a 30-minute drive)"
+    ),
+    "note": (
+        "We <em class=\"warn\">do not</em> recommend flying to Cancún (CUN). Such a journey "
+        "would require driving 1 hour south to Playa Del Carmen, taking a 45-minute-long "
+        "ferry, and driving another 25 minutes south to the resort"
+    ),
+}
+
+ACCOMMODATIONS = {
+    "heading": "Accommodations",
+    "paragraphs": [
+        "We will be celebrating at the stunning <strong>Dreams Cozumel Cape Resort &amp; Spa</strong>, "
+        "a beachfront all-inclusive resort perched at the southern tip of the island "
+        "overlooking the Caribbean Sea.",
+        "Due to its peaceful and somewhat secluded location, <strong>we highly recommend "
+        "staying at the resort</strong> – no stress from renting a car or arranging transfers, "
+        "all-inclusive food and drinks, and incredible views of the beach and sunset.",
+    ],
+    "room_block": "Room block details to be shared soon",
+    "adults_only": (
+        "If you prefer an adults-only experience, we recommend the sister resort "
+        "<strong>Secrets Aura</strong>, which is walking distance from Dreams."
+    ),
+    "notice": [
+        "If you and your party choose to stay elsewhere, please know that we will not provide "
+        "transportation, and you will be required to purchase a resort day pass for "
+        "<span class=\"warn\">$90 (USD)</span>.",
+        "If you plan to attend both the welcome dinner on June 18th and the wedding on "
+        "June 19th, you will need to purchase <strong>two</strong> day passes.",
+    ],
+}
+
+DRESS_CODE = {
+    "heading": "Dress Code",
+    "items": [
+        {
+            "event": "Welcome Dinner",
+            "style": "Breezy Coastal Resort",
+            "details": "Sundresses, linen shirts, resort wear, sandals",
+        },
+        {
+            "event": "Wedding Ceremony",
+            "style": "Formal Tropical",
+            "details": "Flowing gowns, suits or guayaberas",
+        },
+    ],
+}
+
+EXPLORE = {
+    "heading": "Explore Cozumel",
+    "intro": [
+        "Cozumel is a beautiful island with turquoise waters, gorgeous sunsets, and much to explore.",
+        "We encourage you to make the most of your time here before and after the wedding!",
+    ],
+    "items": [
+        "<strong>Catamaran to El Cielo</strong> for snorkeling in the Palancar Shallows "
+        "(can be booked to pick you up from the resort!)",
+        "<strong>Rent a buggy or motor bike</strong> to explore the undeveloped eastern coast, "
+        "its rocky coves and laidback beach bars, or <strong>circumnavigate the island</strong>",
+        "Visit San Miguel, walk around the <strong>town square and waterfront</strong>, shop, "
+        "and eat Yucatecan food like cochinita pibil, ceviche, and marquesitas",
+        "See the <strong>Mayan ruins</strong> at San Gervasio",
+        "Explore <strong>Punta Sur Eco Beach Park</strong>",
+        "If you have kids, consider a day at <strong>Chankanaab Adventure Beach Park</strong>",
+        "Spend the day at one of <strong>Carla &amp; Pablo’s favorites</strong> – "
+        "<a href=\"https://www.xcaret.com/en/\" target=\"_blank\" rel=\"noopener\">Xcaret</a>! "
+        "Take the ferry to Playa del Carmen and get picked up by a bus that takes you "
+        "directly to the park",
+        "If you are <strong>scuba</strong> certified, consider diving the Palancar Reef System, "
+        "Santa Rosa Wall, Punta Sur, or Paso de Cedral",
+    ],
+}
+
+REGISTRY = {
+    "heading": "Registry",
+    "tagline": "Your presence in Cozumel is the greatest gift",
+    "subline": "We know that traveling to be with us is a generous act of love itself.<br>"
+               "No gift is necessary or expected.",
+    "paragraphs": [
+        "If you are an artist and want to create something as a gift, we would be truly honored.",
+        "If you would like to give the gift of song or dance at the wedding, please "
+        "<a href=\"mailto:carla.joy.becker@gmail.com\">contact Carla</a> about the possibility.",
+    ],
+    "contribute": "For those who would like to contribute to our life together, "
+                  "we have set up a simple way to send a gift online.",
+    "gift_button": "Send a Gift",
+    "gift_button_note": "Opens a secure Stripe page in a new tab",
+    # Shown under an inactive button until STRIPE_GIFT_LINK is set in website/app.py.
+    "gift_coming_soon": "Online gifting via Stripe opens soon.",
+}
+
+PHOTOS = {
+    "heading": "Our Engagement in Photos",
+    "carousel_label": "Engagement photos. Hover and scroll sideways, or drag, to browse.",
+    "alts": [
+        "Carla and Pablo embracing in front of a mission building",
+        "Carla and Pablo at the doors of a white mission church",
+        "Carla and Pablo beneath an arch of roses",
+        "Carla and Pablo walking down a path lined with rose bushes",
+        "Carla and Pablo sitting together on stone steps",
+        "Carla and Pablo among the roses",
+        "Black-and-white close-up of the engagement ring",
+        "Carla and Pablo sitting by a fountain",
+        "Pablo dipping Carla on the lawn",
+        "A rose garden in bloom",
+    ],
+}
+
+RSVP = {
+    "heading": "RSVP",
+    "kicker": "Join us in Cozumel",
+    "deadline": "Kindly respond by April 1, 2027",
+    "prompt": "Please enter the RSVP code from your invitation to confirm your attendance",
+    "placeholder": "e.g. AB12",
+    "button": "RSVP",
+    # Strings used by static/js/rsvp.js. Keys error_<code> match the error codes
+    # returned by rsvp-backend/Code.gs; "error" is the fallback.
+    "js": {
+        "looking_up": "Looking up your invitation…",
+        "error": "We couldn’t reach the RSVP service. Please try again in a moment.",
+        "error_not_found": "We couldn’t find that code. Please check the card in your invitation, or contact us.",
+        "error_missing_code": "Please enter the RSVP code from your invitation.",
+        "error_invalid": "A few answers need another look. They’re highlighted above.",
+        "error_busy": "Lots of RSVPs are arriving right now. Please try again in a moment.",
+        "error_server_error": "Something went wrong on our side. Please try again, or use the Google Form link below.",
+        "error_submit": "We couldn’t send your RSVP. Please try again, or use the Google Form link below.",
+        "found_title": "We found your invitation",
+        "found_body": "Welcome, {names}! Please answer the questions below.",
+        "found_body_link": "Welcome, {names}! Your RSVP form is ready, with your names filled in.",
+        "submitted_title": "We have your RSVP",
+        "submitted_body": "Thank you, {names}! You can change any of your answers until April 1, 2027.",
+        "submitted_body_form": "Thank you, {names}! Your answers are below. Change anything you like and press Update.",
+        "last_updated": "Last updated {date}.",
+        "open_form": "Continue to RSVP",
+        "open_edit": "Update your RSVP",
+        "open_google": "Having trouble? Open this RSVP in Google Forms instead",
+        "choose": "Please choose…",
+        "other": "Other:",
+        "unsupported": "please answer this one in Google Forms (link below).",
+        # Added automatically under any phone-number question in the Google Form.
+        "phone_hint": "Please start with the country code, e.g. +1 or +52",
+        "phone_placeholder": "+1 555 123 4567",
+        "phone_invalid": "Please start the phone number with the country code, e.g. +1 or +52.",
+        "required_note": "* Required",
+        "missing_required": "Please answer the highlighted questions.",
+        "submit": "Send RSVP",
+        "submit_update": "Update RSVP",
+        "sending": "Sending…",
+        "thanks_title": "Thank you!",
+        "thanks": "Your RSVP has been received. You can come back with the same code to change it until April 1, 2027.",
+        "thanks_updated": "Your RSVP has been updated.",
+        "new_tab_note": "The form opens in a new tab.",
+    },
+}
+
+FOOTER = {
+    "contact_label": "Contact:",
+    "email": "carla.joy.becker@gmail.com",
+}
