@@ -478,19 +478,19 @@ main { position: relative; }
 }
 .popup[hidden] { display: none; }
 .popup.open { opacity: 1; visibility: visible; }
-/* Pop-up card (slide 22): the birds-of-paradise photo in full colour, with a
-   soft green glow behind the names so the cream text stays legible, a light
-   faded halo around the card, and the light beige-pink button and X. */
+/* Pop-up card (slide 23): the birds-of-paradise photo under an even 50% sage
+   wash, cream names, a light faded halo around the card, and the light
+   beige-pink button and X. */
 .popup-card {
   position: relative;
   width: min(642px, 100%);
-  aspect-ratio: 1148 / 757;
+  aspect-ratio: 6.68 / 4.41;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(1.2rem, 4vw, 2rem);
   padding: 2rem 1.5rem;
   background:
-    radial-gradient(ellipse 46% 50% at 50% 48%, rgba(45, 74, 50, 0.55), rgba(45, 74, 50, 0.28) 60%, rgba(45, 74, 50, 0) 100%),
-    #E3BFC7 url("../img/popup-card.jpg") center / cover no-repeat;
+    linear-gradient(rgba(152, 172, 118, 0.5), rgba(152, 172, 118, 0.5)),   /* #98AC76 at 50%, as on the slide */
+    #C2B59E url("../img/popup-card.jpg") center / cover no-repeat;
   text-align: center;
   box-shadow:
     0 0 0 1px rgba(239, 230, 230, 0.8),        /* light edge */
@@ -504,7 +504,7 @@ main { position: relative; }
   font-family: var(--font-names); font-weight: 400;
   font-size: clamp(2.6rem, 7.5vw, 3.8rem); line-height: 1.1;
   color: #FFFBF5;
-  text-shadow: 0 1px 14px rgba(29, 48, 32, 0.45);   /* keeps the names crisp over the petals */
+  text-shadow: 0 1px 10px rgba(29, 48, 32, 0.3);   /* keeps the names crisp over the petals */
 }
 .popup-names span { display: block; }
 .popup-names .year { font-size: 0.62em; margin-top: 0.15em; }
