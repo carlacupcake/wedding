@@ -38,6 +38,7 @@
   --v2-sage: #98AC76;        /* note boxes and Explore cards (changed from pink in the deck) */
   --v2-heading: #2D4A32;     /* section headings on the light background */
   --v2-warn: #C65C7B;        /* "do not", "$90 (USD)", "two" */
+  --v2-pink-on-dark: #FFAFCE; /* footer email; highlights on sage/olive */
   --v2-panel-alpha: rgba(45, 74, 50, 0.53);  /* translucent green column on the entrance */
   /* derived (not on the slides): */
   --v2-olive-dark: #3A4D2A;  /* olive button hover */
@@ -62,7 +63,9 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--link); }
 strong { font-weight: 700; }
 sup { font-size: 0.6em; line-height: 0; }
-.warn { color: var(--v2-warn); font-weight: 700; }
+/* Highlights inside the sage note boxes ("do not", the day-pass price): the same
+   light pink as the footer email, since the dark pink is muddy on sage. */
+.warn { color: var(--v2-pink-on-dark); font-weight: 700; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -292,7 +295,7 @@ main { position: relative; }
 }
 .callout { margin: 2.2rem auto 0; max-width: 600px; }
 .callout p + p { margin-top: 0.75rem; }
-.callout strong { color: var(--v2-warn); }
+.callout strong { color: var(--v2-pink-on-dark); }
 
 #registry .tagline { font-size: 1.2rem; line-height: 1.5; color: var(--v2-muted); margin-bottom: 0.3rem; }
 #registry .note { color: var(--v2-muted); }
