@@ -18,6 +18,7 @@
   letter-spacing: 0.02em;
   color: var(--v2-heading);
   margin-bottom: clamp(0.75rem, 1.7vw, 1.5rem);
+  text-transform: uppercase;
 }
 
 /* Full bleed: escape the centred .section column. */
@@ -27,13 +28,20 @@
   text-align: center;
 }
 
+/* Each row is a DriftCarousel (drift-carousel.js): it scrolls itself, and the
+   visitor can take over by hovering + scrolling sideways, dragging, or swiping. */
 .explore-row {
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
 }
+.explore-row::-webkit-scrollbar { display: none; }
+.explore-row.is-drifting { cursor: grab; }
+.explore-row.dragging { cursor: grabbing; user-select: none; }
+.explore-row.dragging a { pointer-events: none; }
 
 .explore-track {
   display: flex;
@@ -50,7 +58,6 @@
   display: flex;
   flex: none;
   height: var(--explore-h);
-  scroll-snap-align: start;
 }
 
 .explore-photo {
@@ -93,44 +100,4 @@
   color: #1F3A66;
   text-decoration: underline;
   text-underline-offset: 0.15em;
-}
-
-/* ---------- Animated state (set up by explore.js) ---------- */
-.explore-row.is-animated {
-  overflow: hidden;
-  overflow: clip;          /* clip also stops focus from scrolling the row */
-  scroll-snap-type: none;
-}
-
-.explore-row.is-animated .explore-track {
-  animation: explore-left var(--explore-duration, 60s) linear infinite;
-  will-change: transform;
-}
-.explore-row.is-animated[data-direction="right"] .explore-track {
-  animation-name: explore-right;
-}
-
-/* Paused only while off screen, or while a keyboard user is focused inside
-   (the couple asked for no pause on hover). */
-.explore-rows.is-offscreen .explore-track,
-.explore-row:has(:focus-visible) .explore-track {
-  animation-play-state: paused;
-}
-
-@keyframes explore-left {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(calc(-1 * var(--explore-shift, 0px)), 0, 0); }
-}
-@keyframes explore-right {
-  from { transform: translate3d(calc(-1 * var(--explore-shift, 0px)), 0, 0); }
-  to   { transform: translate3d(0, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .explore-row,
-  .explore-row.is-animated {
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-  }
-  .explore-row .explore-track { animation: none !important; }
 }

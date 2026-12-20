@@ -24,8 +24,8 @@
 
   --font-names: 'Allura', 'Snell Roundhand', cursive;
   --font-heading: 'Tangerine', 'Zapfino', cursive;
-  --font-caps: 'Cinzel', 'Perpetua Titling MT', Georgia, serif;
-  --font-body: 'Tenor Sans', 'Kannada MN', 'Optima', 'Segoe UI', sans-serif;
+  --font-caps: 'Cormorant SC', 'Perpetua Titling MT', Georgia, serif;
+  --font-body: 'Quattrocento Sans', 'Kannada MN', 'Optima', 'Segoe UI', sans-serif;
 
   /* ---- v2 palette (design_exploration.pptx slides 20–36) ---- */
   --v2-bg: #EFE6E6;          /* page background */
@@ -79,6 +79,7 @@ sup { font-size: 0.6em; line-height: 0; }
   font-family: var(--font-caps); font-size: 1.15rem; letter-spacing: 0.06em;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  text-transform: uppercase; font-weight: 600;
 }
 .btn:hover { background: #F7F0F0; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
 .btn:focus-visible, .nav a:focus-visible, .nav-toggle:focus-visible, .rsvp-field input:focus-visible {
@@ -139,6 +140,7 @@ sup { font-size: 0.6em; line-height: 0; }
   color: var(--v2-muted); text-decoration: none;
   padding: 0.3rem 0; border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
+  text-transform: uppercase; font-weight: 600;
 }
 .nav-links a:hover { border-bottom-color: currentColor; }
 .nav-links a.nav-rsvp { color: var(--ink); }
@@ -148,6 +150,7 @@ sup { font-size: 0.6em; line-height: 0; }
   background: none; border: 1px solid rgba(153, 109, 97, 0.55); color: var(--v2-muted);
   font-family: var(--font-caps); font-size: 0.75rem; letter-spacing: 0.1em;
   padding: 0.45rem 0.9rem; cursor: pointer;
+  text-transform: uppercase; font-weight: 600;
 }
 @media (max-width: 960px) {
   .nav-toggle { display: block; }
@@ -182,14 +185,19 @@ main { position: relative; }
   letter-spacing: 0.04em;
   color: var(--v2-heading);
   margin-bottom: 1.4rem;
+  text-transform: uppercase;
 }
 .lead { font-size: 1.25rem; line-height: 1.5; }
 .body { font-size: 1.05rem; line-height: 1.6; }
 .body + .body, .lead + .body, .body + .small { margin-top: 1.1rem; }
 .small { font-size: 0.85rem; line-height: 1.55; }
 .note { font-style: italic; color: var(--v2-brand); font-size: 0.95rem; }
-.subheading { font-family: var(--font-caps); color: var(--v2-brand); font-size: 1.2rem; line-height: 1.5; letter-spacing: 0.03em; }
-.date { font-family: var(--font-caps); font-size: 1rem; letter-spacing: 0.04em; line-height: 1.6; }
+.subheading { font-family: var(--font-caps); color: var(--v2-brand); font-size: 1.2rem; line-height: 1.5; letter-spacing: 0.03em;
+  text-transform: uppercase; font-weight: 600;
+}
+.date { font-family: var(--font-caps); font-size: 1rem; letter-spacing: 0.04em; line-height: 1.6;
+  text-transform: uppercase; font-weight: 600;
+}
 
 /* Line wrapping: centered copy gets evenly balanced lines; longer left-aligned text
    avoids leaving a single word alone on the last line. (Browsers without support just
@@ -243,7 +251,9 @@ main { position: relative; }
   width: 100%;
 }
 .dress .subheading { color: var(--v2-on-olive); }
-.dress .style { font-family: var(--font-caps); font-size: 1rem; letter-spacing: 0.03em; line-height: 1.6; }
+.dress .style { font-family: var(--font-caps); font-size: 1rem; letter-spacing: 0.03em; line-height: 1.6;
+  text-transform: uppercase; font-weight: 600;
+}
 .dress .details { font-size: 0.95rem; line-height: 1.55; margin-top: 0.2rem; }
 
 /* ---------- Travel (slide 25): olive panel over the left of the leaf photo ---------- */
@@ -319,7 +329,9 @@ main { position: relative; }
 /* ---------- RSVP (slide 36) ---------- */
 #rsvp { padding-bottom: 4rem; }
 #rsvp .section-heading { color: var(--ink); margin-bottom: 0.6rem; }
-#rsvp .kicker { font-family: var(--font-caps); font-size: 1.2rem; letter-spacing: 0.04em; }
+#rsvp .kicker { font-family: var(--font-caps); font-size: 1.2rem; letter-spacing: 0.04em;
+  text-transform: uppercase; font-weight: 600;
+}
 #rsvp .note { color: var(--ink); margin-bottom: 1.2rem; }
 .rsvp-field { display: flex; margin-top: 1.6rem; }
 .rsvp-field input {
@@ -346,7 +358,9 @@ main { position: relative; }
   border: 1px solid rgba(72, 95, 53, 0.25);
   border-top: 3px solid var(--v2-bar);
 }
-.rsvp-card h3 { font-family: var(--font-caps); font-weight: 400; font-size: 1rem; letter-spacing: 0.05em; margin-bottom: 0.8rem; color: var(--v2-brand); }
+.rsvp-card h3 { font-family: var(--font-caps); font-weight: 600; font-size: 1rem; letter-spacing: 0.05em; margin-bottom: 0.8rem; color: var(--v2-brand);
+  text-transform: uppercase;
+}
 .rsvp-card label { display: block; font-size: 0.9rem; margin-top: 0.8rem; }
 .rsvp-card input, .rsvp-card select {
   display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem;
@@ -370,7 +384,9 @@ main { position: relative; }
 }
 .rsvp-page[hidden] { display: none; }
 .q[hidden] { display: none; }
-.rsvp-page > h3 { font-family: var(--font-caps); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--v2-brand); margin-bottom: 0.3rem; text-align: center; text-wrap: balance; }
+.rsvp-page > h3 { font-family: var(--font-caps); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.05em; color: var(--v2-brand); margin-bottom: 0.3rem; text-align: center; text-wrap: balance;
+  text-transform: uppercase;
+}
 .rsvp-page-desc { font-size: 0.9rem; color: var(--v2-muted); font-style: italic; margin-bottom: 1rem; white-space: pre-line; text-align: center; text-wrap: balance; }
 .q { border: 0; margin: 0 0 1.2rem; padding: 0; min-width: 0; }
 .q-title { display: block; font-size: 1rem; line-height: 1.45; margin-bottom: 0.45rem; padding: 0; }
@@ -410,7 +426,9 @@ main { position: relative; }
 .q.invalid .q-title { color: var(--v2-warn); }
 .q.invalid input[type="text"], .q.invalid input[type="tel"], .q.invalid textarea, .q.invalid select, .q.invalid .choice > span { border-color: var(--v2-warn); }
 .q.invalid .choice > span { box-shadow: inset 0 0 0 1px var(--v2-warn); }
-.q-header h4 { font-family: var(--font-caps); font-weight: 400; font-size: 0.95rem; color: var(--v2-brand); }
+.q-header h4 { font-family: var(--font-caps); font-weight: 600; font-size: 0.95rem; color: var(--v2-brand);
+  text-transform: uppercase;
+}
 .q-unsupported { font-size: 0.9rem; font-style: italic; color: var(--v2-muted); }
 .rsvp-required-note { font-size: 0.8rem; color: var(--v2-warn); }
 .rsvp-form .rsvp-form-status { text-align: center; }
@@ -424,7 +442,9 @@ main { position: relative; }
 }
 .footer-brand { font-family: var(--font-names); font-size: 2.1rem; line-height: 1.2; color: var(--v2-on-olive); }
 .footer-contact { margin-top: 0.4rem; font-size: 0.85rem; }
-.footer-contact span { font-family: var(--font-caps); color: var(--v2-on-olive); letter-spacing: 0.04em; margin-right: 0.35rem; }
+.footer-contact span { font-family: var(--font-caps); color: var(--v2-on-olive); letter-spacing: 0.04em; margin-right: 0.35rem;
+  text-transform: uppercase;
+}
 .footer-contact a { color: var(--pink); text-decoration: none; }
 .footer-contact a:hover { text-decoration: underline; }
 
