@@ -37,6 +37,16 @@ POPUP = {
     "close_label": "Close",
 }
 
+WELCOME = {
+    "heading": "Welcome",
+    "body": (
+        "We are so excited to celebrate our marriage with our favorite people. Here, you’ll "
+        "find everything you need to celebrate with us – event details, accommodation notes, "
+        "dress code, and RSVP. Thank you for being a part of our story. We can’t wait to make "
+        "more memories with you!"
+    ),
+}
+
 VENUE = {
     "heading": "Venue",
     "name": "Dreams Cozumel Cape Resort &amp; Spa",
@@ -123,26 +133,53 @@ DRESS_CODE = {
 
 EXPLORE = {
     "heading": "Explore Cozumel",
-    "intro": [
-        "Cozumel is a beautiful island with turquoise waters, gorgeous sunsets, and much to explore.",
-        "We encourage you to make the most of your time here before and after the wedding!",
-    ],
-    "items": [
-        "<strong>Catamaran to El Cielo</strong> for snorkeling in the Palancar Shallows "
-        "(can be booked to pick you up from the resort!)",
-        "<strong>Rent a buggy or motor bike</strong> to explore the undeveloped eastern coast, "
-        "its rocky coves and laidback beach bars, or <strong>circumnavigate the island</strong>",
-        "Visit San Miguel, walk around the <strong>town square and waterfront</strong>, shop, "
-        "and eat Yucatecan food like cochinita pibil, ceviche, and marquesitas",
-        "See the <strong>Mayan ruins</strong> at San Gervasio",
-        "Explore <strong>Punta Sur Eco Beach Park</strong>",
-        "If you have kids, consider a day at <strong>Chankanaab Adventure Beach Park</strong>",
-        "Spend the day at one of <strong>Carla &amp; Pablo’s favorites</strong> – "
-        "<a href=\"https://www.xcaret.com/en/\" target=\"_blank\" rel=\"noopener\">Xcaret</a>! "
-        "Take the ferry to Playa del Carmen and get picked up by a bus that takes you "
-        "directly to the park. The hotel concierge can help you book it",
-        "If you are <strong>scuba</strong> certified, consider diving the Palancar Reef System, "
-        "Santa Rosa Wall, Punta Sur, or Paso de Cedral",
+    # Two moving rows (slides 28–30): row 1 drifts left, row 2 drifts right.
+    # Each item is a photo (w/h = pixel size of the file) followed by a pink card.
+    "rows": [
+        [
+            {
+                "photo": "catamaran.jpg", "w": 427, "h": 640,
+                "alt": "A palm tree leaning over calm turquoise Caribbean water",
+                "html": '<strong>Catamaran to El Cielo</strong> for snorkeling in the Palancar Shallows (can be booked to pick you up from the resort!)',
+            },
+            {
+                "photo": "san-miguel.jpg", "w": 960, "h": 640,
+                "alt": "A San Miguel street lined with shops under colourful papel picado",
+                "html": 'Visit San Miguel, walk around the <strong>town square and waterfront</strong>, shop, and eat Yucatecan food like cochinita pibil, ceviche, and marquesitas',
+            },
+            {
+                "photo": "xcaret.jpg", "w": 746, "h": 640,
+                "alt": "Pink flamingos at Xcaret park",
+                "html": 'Spend the day at one of <strong>Carla &amp; Pablo’s favorites</strong> – <a href="https://www.xcaret.com/en/" target="_blank" rel="noopener">Xcaret</a>! Take the ferry to Playa del Carmen and get picked up by a bus that takes you directly to the park. The hotel concierge can help you book it',
+            },
+            {
+                "photo": "chankanaab.jpg", "w": 853, "h": 640,
+                "alt": "Swimmers and kayaks near thatched palapas over the water at Chankanaab",
+                "html": 'If you have kids, consider a day at <strong>Chankanaab Adventure Beach Park</strong>',
+            },
+        ],
+        [
+            {
+                "photo": "scuba.jpg", "w": 962, "h": 640,
+                "alt": "A pelican on a rock beside scuba gear by the sea",
+                "html": 'If you are <strong>scuba</strong> certified, consider diving the Palancar Reef System, Santa Rosa Wall, Punta Sur, or Paso de Cedral',
+            },
+            {
+                "photo": "buggy.jpg", "w": 427, "h": 640,
+                "alt": "Waves breaking on the rocky, undeveloped east coast of Cozumel",
+                "html": '<strong>Rent a buggy or motor bike</strong> to explore the undeveloped eastern coast, its rocky coves and laidback beach bars, or <strong>circumnavigate the island</strong>',
+            },
+            {
+                "photo": "punta-sur.jpg", "w": 846, "h": 640,
+                "alt": "Aerial view of the Punta Sur lighthouse between the lagoon and the beach",
+                "html": 'Explore <strong>Punta Sur Eco Beach Park</strong>',
+            },
+            {
+                "photo": "mayan-ruins.jpg", "w": 960, "h": 640,
+                "alt": "Aerial view of Cozumel’s green jungle stretching to the sea",
+                "html": 'See the <strong>Mayan ruins</strong> at San Gervasio',
+            },
+        ],
     ],
 }
 
@@ -237,4 +274,9 @@ RSVP = {
 FOOTER = {
     "contact_label": "Contact:",
     "email": "carla.joy.becker@gmail.com",
+}
+
+# Entrance hero at the top of /en/ (slide 21).
+ENTRANCE = {
+    "continue": "Continue",
 }

@@ -37,6 +37,16 @@ POPUP = {
     "close_label": "Cerrar",
 }
 
+WELCOME = {
+    "heading": "Bienvenidos",
+    "body": (
+        "Estamos muy emocionados de celebrar nuestro matrimonio con nuestras personas favoritas. "
+        "Aquí encontrará todo lo que necesita para celebrar con nosotros: los detalles de los eventos, "
+        "información sobre el hospedaje, la vestimenta y el RSVP. Gracias por ser parte de nuestra "
+        "historia. ¡Nos morimos de ganas de crear más recuerdos con usted!"
+    ),
+}
+
 VENUE = {
     "heading": "Lugar",
     "name": "Dreams Cozumel Cape Resort &amp; Spa",
@@ -123,26 +133,53 @@ DRESS_CODE = {
 
 EXPLORE = {
     "heading": "Descubra Cozumel",
-    "intro": [
-        "Cozumel es una isla hermosa, con aguas turquesa, atardeceres preciosos y mucho por descubrir.",
-        "¡Le invitamos a aprovechar al máximo su visita antes y después de la boda!",
-    ],
-    "items": [
-        "<strong>Catamarán a El Cielo</strong> para hacer snorkel en los bajos de Palancar "
-        "(¡puede reservarse para que lo recojan en el resort!)",
-        "<strong>Rente un buggy o una moto</strong> para recorrer la costa este, todavía virgen, "
-        "con sus calas rocosas y sus relajados bares de playa, o <strong>dele la vuelta a la isla</strong>",
-        "Visite San Miguel, pasee por la <strong>plaza principal y el malecón</strong>, vaya de compras "
-        "y pruebe comida yucateca como cochinita pibil, ceviche y marquesitas",
-        "Conozca las <strong>ruinas mayas</strong> de San Gervasio",
-        "Explore el <strong>Parque Ecológico Punta Sur</strong>",
-        "Si viaja con niños, considere pasar un día en el <strong>Parque Chankanaab</strong>",
-        "Pase el día en uno de los <strong>lugares favoritos de Carla y Pablo</strong>: "
-        "¡<a href=\"https://www.xcaret.com/es/\" target=\"_blank\" rel=\"noopener\">Xcaret</a>! "
-        "Tome el ferry a Playa del Carmen y un autobús lo recogerá para llevarlo "
-        "directamente al parque. El concierge del hotel puede ayudarle a reservar",
-        "Si tiene certificación de <strong>buceo</strong>, considere bucear en el sistema arrecifal "
-        "de Palancar, la pared de Santa Rosa, Punta Sur o Paso de Cedral",
+    # Two moving rows (slides 28–30): row 1 drifts left, row 2 drifts right.
+    # Each item is a photo (w/h = pixel size of the file) followed by a pink card.
+    "rows": [
+        [
+            {
+                "photo": "catamaran.jpg", "w": 427, "h": 640,
+                "alt": "Una palmera inclinada sobre las tranquilas aguas turquesa del Caribe",
+                "html": '<strong>Catamarán a El Cielo</strong> para hacer snorkel en los bajos de Palancar (¡puede reservarse para que lo recojan en el resort!)',
+            },
+            {
+                "photo": "san-miguel.jpg", "w": 960, "h": 640,
+                "alt": "Una calle de San Miguel con tiendas bajo papel picado de colores",
+                "html": 'Visite San Miguel, pasee por la <strong>plaza principal y el malecón</strong>, vaya de compras y pruebe comida yucateca como cochinita pibil, ceviche y marquesitas',
+            },
+            {
+                "photo": "xcaret.jpg", "w": 746, "h": 640,
+                "alt": "Flamencos rosas en el parque Xcaret",
+                "html": 'Pase el día en uno de los <strong>lugares favoritos de Carla y Pablo</strong>: ¡<a href="https://www.xcaret.com/es/" target="_blank" rel="noopener">Xcaret</a>! Tome el ferry a Playa del Carmen y un autobús lo recogerá para llevarlo directamente al parque. El concierge del hotel puede ayudarle a reservar',
+            },
+            {
+                "photo": "chankanaab.jpg", "w": 853, "h": 640,
+                "alt": "Bañistas y kayaks junto a palapas sobre el agua en Chankanaab",
+                "html": 'Si viaja con niños, considere pasar un día en el <strong>Parque Chankanaab</strong>',
+            },
+        ],
+        [
+            {
+                "photo": "scuba.jpg", "w": 962, "h": 640,
+                "alt": "Un pelícano sobre una roca junto a equipo de buceo frente al mar",
+                "html": 'Si tiene certificación de <strong>buceo</strong>, considere bucear en el sistema arrecifal de Palancar, la pared de Santa Rosa, Punta Sur o Paso de Cedral',
+            },
+            {
+                "photo": "buggy.jpg", "w": 427, "h": 640,
+                "alt": "Olas rompiendo en la costa este de Cozumel, rocosa y virgen",
+                "html": '<strong>Rente un buggy o una moto</strong> para recorrer la costa este, todavía virgen, con sus calas rocosas y sus relajados bares de playa, o <strong>dele la vuelta a la isla</strong>',
+            },
+            {
+                "photo": "punta-sur.jpg", "w": 846, "h": 640,
+                "alt": "Vista aérea del faro de Punta Sur entre la laguna y la playa",
+                "html": 'Explore el <strong>Parque Ecológico Punta Sur</strong>',
+            },
+            {
+                "photo": "mayan-ruins.jpg", "w": 960, "h": 640,
+                "alt": "Vista aérea de la selva verde de Cozumel que llega hasta el mar",
+                "html": 'Conozca las <strong>ruinas mayas</strong> de San Gervasio',
+            },
+        ],
     ],
 }
 
@@ -237,4 +274,9 @@ RSVP = {
 FOOTER = {
     "contact_label": "Contacto:",
     "email": "carla.joy.becker@gmail.com",
+}
+
+# Entrance hero at the top of /es/ (slide 21).
+ENTRANCE = {
+    "continue": "Continuar",
 }

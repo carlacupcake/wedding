@@ -81,7 +81,15 @@
   });
   var seen = false;
   try { seen = sessionStorage.getItem(POPUP_KEY) === "1"; } catch (_) {}
-  if (!seen && !location.hash) setTimeout(openPopup, 400);
+  // Open once the visitor has passed the entrance hero (Continue, or scrolled past
+  // it): entrance.js fires "entrance:passed" / sets data-entrance-passed on <html>.
+  // Pages without the hero keep the old short delay.
+  if (!seen && !location.hash) {
+    var openSoon = function () { setTimeout(function () { if (popup.hidden) openPopup(); }, 350); };
+    if (!document.getElementById("entrance")) setTimeout(openPopup, 400);
+    else if (document.documentElement.hasAttribute("data-entrance-passed")) openSoon();
+    else document.addEventListener("entrance:passed", openSoon, { once: true });
+  }
 
   /* ---------- Engagement photo carousel ----------
      Drifts slowly and loops forever. While the pointer is over it (or a finger

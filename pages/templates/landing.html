@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{# carlaandpablo.com/ — language picker (slide 5). Always bilingual. #}
+{# carlaandpablo.com/ — language picker (slide 20). Always bilingual.
+   Background photo + translucent green column are styled in entrance.css. #}
+{% block body_class %}landing-page{% endblock %}
 {% block body %}
 <main class="landing">
   <div class="landing-panel">
-    <img class="landing-flower" src="{{ root }}static/img/landing-flower.webp" alt="" width="124" height="103">
     <h1 class="landing-names"><span>{{ t.brand | safe }}</span><span class="year">{{ t.year }}</span></h1>
     <nav class="landing-langs" aria-label="Choose your language / Elige tu idioma">
       <a class="btn" href="{{ root }}en/" hreflang="en" lang="en">English</a>

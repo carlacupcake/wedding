@@ -1,1 +1,19 @@
-{# Entrance hero + transition into the site (slide 21 → 22). Owned by the entrance work. #}
+{# Entrance hero + transition into the site (slide 21 → 22). Owned by the entrance work.
+   .entrance is a tall wrapper; .entrance-stage sticks to the top while the visitor
+   scrolls through it, and entrance.js drives --p (0 → 1) so the photo, the green
+   column and its text dissolve into the pink of the menu bar (see entrance.css). #}
+<div class="entrance" id="entrance">
+  <div class="entrance-stage">
+    <div class="entrance-photo" aria-hidden="true"></div>
+    <div class="entrance-panel">
+      <h1 class="landing-names entrance-names"><span>{{ t.brand | safe }}</span><span class="year">{{ t.year }}</span></h1>
+    </div>
+    <a class="entrance-continue" href="#welcome" data-entrance-continue>
+      <span>{{ t.entrance["continue"] }}</span>
+      <svg class="entrance-chevron" viewBox="0 0 80 18" width="80" height="18" aria-hidden="true" focusable="false">
+        <polyline points="1,1 40,17 79,1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="entrance-veil" aria-hidden="true"></div>
+  </div>
+</div>

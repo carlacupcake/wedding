@@ -1,1 +1,136 @@
-/* Explore Cozumel carousel rows (slides 28–30). */
+/* Explore Cozumel carousel rows (slides 28–30).
+   Slide geometry (13.33in wide): heading Perpetua Titling 44pt; rows 2.87in tall
+   (= 21.5vw) touching each other; each item is a photo at row height followed by
+   a square pink card with Kannada MN 12pt text, line-height 150%.
+   Default (no JS / reduced motion): rows scroll sideways. explore.js adds
+   .is-animated once it has cloned the sets and measured the loop distance. */
+
+#explore {
+  /* Row height = card size. Phones get a fixed 220px; desktop follows the slide. */
+  --explore-h: clamp(220px, 21.5vw, 300px);
+}
+
+#explore .section-heading {
+  font-family: var(--font-caps);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--v2-heading);
+  margin-bottom: clamp(0.75rem, 1.7vw, 1.5rem);
+}
+
+/* Full bleed: escape the centred .section column. */
+.explore-rows {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  text-align: center;
+}
+
+.explore-row {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.explore-track {
+  display: flex;
+  width: max-content;
+}
+
+.explore-set {
+  display: flex;
+  flex: none;
+  list-style: none;
+}
+
+.explore-item {
+  display: flex;
+  flex: none;
+  height: var(--explore-h);
+  scroll-snap-align: start;
+}
+
+.explore-photo {
+  display: block;
+  flex: none;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: cover;
+}
+
+.explore-card {
+  flex: none;
+  width: var(--explore-h);
+  height: var(--explore-h);
+  background: var(--v2-bar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--explore-h) * 0.05) calc(var(--explore-h) * 0.06);
+  overflow: hidden;
+}
+
+.explore-card p {
+  margin: 0;
+  font-family: var(--font-body);
+  /* Scales with the card, so the fit is the same at every size (~17.4px at
+     300px cards, ~12.8px at 220px; slide ratio 12pt : 2.87in). --explore-fit is lowered by explore.js
+     only if a card would still overflow (e.g. a wider fallback font). */
+  font-size: calc(var(--explore-h) * 0.058 * var(--explore-fit, 1));
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.explore-card strong { font-weight: 700; }
+
+/* #6E90B9 on the slide is too faint on pink; darker blue keeps ~4.7:1 contrast. */
+.explore-card a {
+  color: #36598A;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ---------- Animated state (set up by explore.js) ---------- */
+.explore-row.is-animated {
+  overflow: hidden;
+  overflow: clip;          /* clip also stops focus from scrolling the row */
+  scroll-snap-type: none;
+}
+
+.explore-row.is-animated .explore-track {
+  animation: explore-left var(--explore-duration, 60s) linear infinite;
+  will-change: transform;
+}
+.explore-row.is-animated[data-direction="right"] .explore-track {
+  animation-name: explore-right;
+}
+
+/* Paused only while off screen, or while a keyboard user is focused inside
+   (the couple asked for no pause on hover). */
+.explore-rows.is-offscreen .explore-track,
+.explore-row:has(:focus-visible) .explore-track {
+  animation-play-state: paused;
+}
+
+@keyframes explore-left {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(calc(-1 * var(--explore-shift, 0px)), 0, 0); }
+}
+@keyframes explore-right {
+  from { transform: translate3d(calc(-1 * var(--explore-shift, 0px)), 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-row,
+  .explore-row.is-animated {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .explore-row .explore-track { animation: none !important; }
+}

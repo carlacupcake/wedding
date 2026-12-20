@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{# Main site (slides 7–18). All copy comes from website/content/<lang>.py. #}
+{# Main site (design_exploration.pptx slides 22–36). All copy comes from website/content/<lang>.py. #}
 {% block body %}
 {% include "partials/entrance.html" %}
 
 <header class="nav" id="nav">
-  <a class="nav-brand" href="#venue">{{ t.brand | safe }}</a>
+  <a class="nav-brand" href="#welcome">{{ t.brand | safe }}</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">{{ t.menu_label }}</button>
   <ul class="nav-links" id="nav-links">
     {% for id, label in t.nav %}
@@ -14,72 +14,89 @@
 </header>
 
 <main>
-  {# ---------- Venue + Events share the floral ornaments (slides 7–8) ---------- #}
-  <div class="florals-wrap">
-    <div class="florals" aria-hidden="true">
-      <img class="floral-arch" src="{{ root }}static/img/floral-arch.webp" alt="" width="839" height="1207">
-      <img class="floral-corner" src="{{ root }}static/img/floral-corner.webp" alt="" width="800" height="1494">
-    </div>
+  {# ---------- Welcome (slide 22) ---------- #}
+  <section class="section reveal" id="welcome">
+    <h2 class="section-heading">{{ t.welcome.heading }}</h2>
+    <p class="lead">{{ t.welcome.body | safe }}</p>
+  </section>
 
-    <section class="section reveal" id="venue">
-      <h2 class="section-heading">{{ t.venue.heading }}</h2>
-      <p class="venue-name">{{ t.venue.name | safe }}</p>
-      <p class="body">{{ t.venue.address | safe }}</p>
-      <p class="body">{{ t.venue.link_intro }} <a href="{{ t.venue.link_url }}" target="_blank" rel="noopener">{{ t.venue.link_text }}</a></p>
-    </section>
-
-    <section class="section reveal" id="events">
-      <h2 class="section-heading">{{ t.events.heading }}</h2>
-      <div class="stack">
-        {% for e in t.events["items"] %}
-        <div class="event">
-          <p class="subheading">{{ e.title | safe }}</p>
-          <p class="body">{{ e.date | safe }}</p>
-          <p class="body">{{ e.place | safe }}</p>
-          <p class="body time">{{ e.time | safe }}</p>
-          {% if e.note %}<p class="small">{{ e.note | safe }}</p>{% endif %}
-        </div>
-        {% endfor %}
+  {# ---------- Venue (slide 23): olive band, portrait photo inset on the left ---------- #}
+  <section class="band band-portrait reveal" id="venue">
+    <div class="band-inner">
+      <img class="band-photo" src="{{ root }}static/img/venue.jpg" alt="" width="733" height="1100" loading="lazy" decoding="async">
+      <div class="band-text">
+        <h2 class="section-heading">{{ t.venue.heading }}</h2>
+        <p class="venue-name">{{ t.venue.name | safe }}</p>
+        <p class="body">{{ t.venue.address | safe }}</p>
+        <p class="body">{{ t.venue.link_intro }} <a href="{{ t.venue.link_url }}" target="_blank" rel="noopener">{{ t.venue.link_text }}</a></p>
       </div>
-    </section>
-  </div>
-
-  <section class="section reveal" id="travel">
-    <h2 class="section-heading">{{ t.travel.heading }}</h2>
-    <p class="lead">{{ t.travel.lead | safe }}</p>
-    <p class="body">{{ t.travel.body | safe }}</p>
-    <p class="small">{{ t.travel.note | safe }}</p>
-  </section>
-
-  <section class="section reveal" id="accommodations">
-    <h2 class="section-heading">{{ t.accommodations.heading }}</h2>
-    {% for p in t.accommodations.paragraphs %}<p class="body">{{ p | safe }}</p>{% endfor %}
-    <div class="ruled"><p class="note">{{ t.accommodations.room_block | safe }}</p></div>
-    <p class="body">{{ t.accommodations.adults_only | safe }}</p>
-    <div class="callout">
-      {% for p in t.accommodations.notice %}<p class="small">{{ p | safe }}</p>{% endfor %}
     </div>
   </section>
 
-  <section class="section reveal" id="dress-code">
-    <h2 class="section-heading">{{ t.dress_code.heading }}</h2>
+  {# ---------- Events (slide 24) ---------- #}
+  <section class="section reveal" id="events">
+    <h2 class="section-heading">{{ t.events.heading }}</h2>
     <div class="stack">
-      {% for d in t.dress_code["items"] %}
-      <div class="dress">
-        <p class="subheading">{{ d.event | safe }}</p>
-        <p class="style">{{ d.style | safe }}</p>
-        <p class="details">{{ d.details | safe }}</p>
+      {% for e in t.events["items"] %}
+      <div class="event">
+        <p class="subheading">{{ e.title | safe }}</p>
+        <p class="date">{{ e.date | safe }}</p>
+        <p class="body">{{ e.place | safe }}</p>
+        <p class="body time">{{ e.time | safe }}</p>
+        {% if e.note %}<p class="small">{{ e.note | safe }}</p>{% endif %}
       </div>
       {% endfor %}
     </div>
   </section>
 
+  {# ---------- Travel (slide 25): olive panel over the leaf photo ---------- #}
+  <section class="band travel reveal" id="travel">
+    <img class="travel-photo" src="{{ root }}static/img/travel.jpg" alt="" width="1700" height="1133" loading="lazy" decoding="async">
+    <div class="travel-panel">
+      <h2 class="section-heading">{{ t.travel.heading }}</h2>
+      <p class="lead">{{ t.travel.lead | safe }}</p>
+      <p class="body">{{ t.travel.body | safe }}</p>
+      <p class="note-box">{{ t.travel.note | safe }}</p>
+    </div>
+  </section>
+
+  {# ---------- Accommodations (slide 26) ---------- #}
+  <section class="section reveal" id="accommodations">
+    <h2 class="section-heading">{{ t.accommodations.heading }}</h2>
+    {% for p in t.accommodations.paragraphs %}<p class="body">{{ p | safe }}</p>{% endfor %}
+    <div class="ruled"><p class="note">{{ t.accommodations.room_block | safe }}</p></div>
+    <p class="body">{{ t.accommodations.adults_only | safe }}</p>
+    <div class="note-box callout">
+      {% for p in t.accommodations.notice %}<p>{{ p | safe }}</p>{% endfor %}
+    </div>
+  </section>
+
+  {# ---------- Dress Code (slide 27): olive band, two columns ---------- #}
+  <section class="band band-portrait reveal" id="dress-code">
+    <div class="band-inner">
+      <img class="band-photo" src="{{ root }}static/img/dress-code.jpg" alt="" width="733" height="1100" loading="lazy" decoding="async">
+      <div class="band-text">
+        <h2 class="section-heading">{{ t.dress_code.heading }}</h2>
+        <div class="dress-cols">
+          {% for d in t.dress_code["items"] %}
+          <div class="dress">
+            <p class="subheading">{{ d.event | safe }}</p>
+            <p class="style">{{ d.style | safe }}</p>
+            <p class="details">{{ d.details | safe }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
   {% include "partials/explore.html" %}
 
+  {# ---------- Registry (slide 31) ---------- #}
   <section class="section reveal" id="registry">
     <h2 class="section-heading">{{ t.registry.heading }}</h2>
     <div class="ruled">
-      <p class="subheading">{{ t.registry.tagline | safe }}</p>
+      <p class="tagline">{{ t.registry.tagline | safe }}</p>
       <p class="note">{{ t.registry.subline | safe }}</p>
     </div>
     {% for p in t.registry.paragraphs %}<p class="body">{{ p | safe }}</p>{% endfor %}
@@ -95,7 +112,8 @@
     </p>
   </section>
 
-  <section class="section photos-section reveal" id="photos">
+  {# ---------- Engagement photos (slides 32–35): carousel on an olive band ---------- #}
+  <section class="band photos-section reveal" id="photos">
     <h2 class="section-heading">{{ t.photos.heading }}</h2>
     <div class="carousel" id="carousel" tabindex="0" role="region" aria-label="{{ t.photos.carousel_label }}">
       <div class="carousel-track">
@@ -106,6 +124,7 @@
     </div>
   </section>
 
+  {# ---------- RSVP (slide 36) ---------- #}
   <section class="section reveal" id="rsvp">
     <h2 class="section-heading">{{ t.rsvp.heading }}</h2>
     <p class="kicker">{{ t.rsvp.kicker | safe }}</p>
@@ -126,7 +145,7 @@
   <p class="footer-contact"><span>{{ t.footer.contact_label }}</span><a href="mailto:{{ t.footer.email }}">{{ t.footer.email }}</a></p>
 </footer>
 
-{# ---------- Welcome pop-up (slide 6) ---------- #}
+{# ---------- Welcome pop-up ---------- #}
 <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-names" hidden>
   <div class="popup-card">
     <button class="popup-close" type="button" data-popup-close aria-label="{{ t.popup.close_label }}"></button>
