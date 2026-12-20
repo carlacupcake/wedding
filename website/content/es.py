@@ -125,13 +125,21 @@ DRESS_CODE = {
         {
             "event": "Ceremonia de boda",
             "style": "Formal tropical",
-            "details": "Vestidos largos y vaporosos, trajes o guayaberas",
+            "details": "Vestidos largos y vaporosos, trajes o guayaberas, tacones y zapatos de vestir",
         },
+    ],
+    "notes": [
+        "Le sugerimos colores alegres y vivos—como coral de hibisco, mango soleado, azul laguna, "
+        "rosa buganvilia y verdes intensos—así como estampados florales llamativos y divertidos motivos tropicales.",
+        "Lo más importante es su comodidad. Seguramente hará calor (alrededor de "
+        "<strong>24–32 °C</strong>), así que recomendamos telas ligeras y frescas como lino, "
+        "algodón, seda o chifón.",
     ],
 }
 
 EXPLORE = {
     "heading": "Descubra Cozumel",
+    "scroll": "Deslice",
     # Two moving rows (slides 28–30): row 1 drifts left, row 2 drifts right.
     # Each item is a photo (w/h = pixel size of the file) followed by a pink card.
     "rows": [
@@ -161,7 +169,7 @@ EXPLORE = {
             {
                 "photo": "scuba.jpg", "w": 962, "h": 640,
                 "alt": "Un pelícano sobre una roca junto a equipo de buceo frente al mar",
-                "html": 'Si tiene certificación de <strong>buceo</strong>, considere bucear en el sistema arrecifal de Palancar, la pared de Santa Rosa, Punta Sur o Paso de Cedral',
+                "html": '¡Cozumel está lleno de <strong>deportes acuáticos</strong>! Considere hacer snorkel, buceo, paddle board, moto acuática, flyboard, banana boat y kayak',
             },
             {
                 "photo": "buggy.jpg", "w": 427, "h": 640,
@@ -202,6 +210,8 @@ REGISTRY = {
 
 PHOTOS = {
     "heading": "Nuestro compromiso en fotos",
+    "scroll": "Deslice",
+    "credit": 'Fotografía de <a href="https://www.instagram.com/cowboy.stetson.fotographia/" target="_blank" rel="noopener">@cowboy.stetson.fotographia</a>',
     "carousel_label": "Fotos de compromiso. Pase el cursor y desplácese hacia los lados, o arrastre, para verlas.",
     "alts": [
         "Carla y Pablo abrazados frente a un edificio de la misión",

@@ -4,6 +4,7 @@
    prefers-reduced-motion, the rows are simply scrollable sideways. #}
 <section class="section reveal" id="explore">
   <h2 class="section-heading">{{ t.explore.heading }}</h2>
+  <p class="scroll-hint scroll-hint-next" aria-hidden="true">{{ t.explore.scroll }} <span class="arrow">→</span></p>
   <div class="explore-rows">
     {% for row in t.explore.rows %}
     <div class="explore-row" data-direction="{{ 'left' if loop.index is odd else 'right' }}">
@@ -20,4 +21,5 @@
     </div>
     {% endfor %}
   </div>
+  <p class="scroll-hint scroll-hint-prev" aria-hidden="true"><span class="arrow">←</span> {{ t.explore.scroll }}</p>
 </section>

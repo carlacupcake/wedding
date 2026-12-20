@@ -72,7 +72,7 @@
   </section>
 
   {# ---------- Dress Code (slide 27): olive band, two columns ---------- #}
-  <section class="band band-portrait reveal" id="dress-code">
+  <section class="band band-portrait band-flush reveal" id="dress-code">
     <div class="band-inner">
       <img class="band-photo" src="{{ root }}static/img/dress-code.jpg" alt="" width="733" height="1100" loading="lazy" decoding="async">
       <div class="band-text">
@@ -85,6 +85,9 @@
             <p class="details">{{ d.details | safe }}</p>
           </div>
           {% endfor %}
+        </div>
+        <div class="dress-notes">
+          {% for n in t.dress_code.notes %}<p>{{ n | safe }}</p>{% endfor %}
         </div>
       </div>
     </div>
@@ -114,6 +117,7 @@
 
   {# ---------- Engagement photos (slides 32–35): carousel on an olive band ---------- #}
   <section class="band photos-section reveal" id="photos">
+    <p class="scroll-hint scroll-hint-next" aria-hidden="true">{{ t.photos.scroll }} <span class="arrow">→</span></p>
     <h2 class="section-heading">{{ t.photos.heading }}</h2>
     <div class="carousel" id="carousel" tabindex="0" role="region" aria-label="{{ t.photos.carousel_label }}">
       <div class="carousel-track">
@@ -122,6 +126,7 @@
         {% endfor %}
       </div>
     </div>
+    <p class="photos-credit">{{ t.photos.credit | safe }}</p>
   </section>
 
   {# ---------- RSVP (slide 36) ---------- #}

@@ -125,13 +125,22 @@ DRESS_CODE = {
         {
             "event": "Wedding Ceremony",
             "style": "Formal Tropical",
-            "details": "Flowing gowns, suits or guayaberas",
+            "details": "Flowing gowns, suits or guayaberas, heels and dress shoes",
         },
+    ],
+    # Shown under the two columns (slide 30).
+    "notes": [
+        "Consider bright, happy colors—like hibiscus coral, sunny mango, lagoon blue, "
+        "bougainvillea pink, and lush greens—as well as bold floral prints and fun tropical patterns.",
+        "Most importantly, we want you to be comfortable. Temperatures will likely be warm "
+        "(around <strong>75–90°F</strong>), so we strongly encourage lightweight, breathable "
+        "fabrics like linen, cotton, silk, or chiffon.",
     ],
 }
 
 EXPLORE = {
     "heading": "Explore Cozumel",
+    "scroll": "Scroll",   # hint above row 1 (→) and below row 2 (←)
     # Two moving rows (slides 28–30): row 1 drifts left, row 2 drifts right.
     # Each item is a photo (w/h = pixel size of the file) followed by a pink card.
     "rows": [
@@ -161,7 +170,7 @@ EXPLORE = {
             {
                 "photo": "scuba.jpg", "w": 962, "h": 640,
                 "alt": "A pelican on a rock beside scuba gear by the sea",
-                "html": 'If you are <strong>scuba</strong> certified, consider diving the Palancar Reef System, Santa Rosa Wall, Punta Sur, or Paso de Cedral',
+                "html": 'There are <strong>watersports</strong> galore in Cozumel! Consider snorkeling, SCUBA, paddle boarding, jet skiing, flyboarding, banana boating, and kayaking',
             },
             {
                 "photo": "buggy.jpg", "w": 427, "h": 640,
@@ -202,6 +211,8 @@ REGISTRY = {
 
 PHOTOS = {
     "heading": "Our Engagement in Photos",
+    "scroll": "Scroll",
+    "credit": 'Photography by <a href="https://www.instagram.com/cowboy.stetson.fotographia/" target="_blank" rel="noopener">@cowboy.stetson.fotographia</a>',
     "carousel_label": "Engagement photos. Hover and scroll sideways, or drag, to browse.",
     "alts": [
         "Carla and Pablo embracing in front of a mission building",

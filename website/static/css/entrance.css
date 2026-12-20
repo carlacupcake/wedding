@@ -1,25 +1,23 @@
 /* =========================================================
-   Entrance (design_exploration.pptx slides 20–22)
+   Entrance (design_exploration.pptx slides 20–23)
    - Landing page "/" (slide 20): birds-of-paradise photo, translucent green column,
      names, English / Español.
-   - Entrance hero at the top of /en/ and /es/ (slide 21) that dissolves into the
+   - Entrance hero at the top of /en/ and /es/ (slide 23: gradient + flower
+     cut-out, white names, no green column) that dissolves into the
      pink menu bar (slide 22) as the visitor scrolls or clicks "Continue".
-   The green column is 6.69 of the slide's 13.33 in (≈50.2%), never narrower
+   The landing's green column is 6.69 of the slide's 13.33 in (≈50.2%), never narrower
    than the 640px content column, and full width on phones.
    ========================================================= */
 
-.landing,
-.entrance-photo {
+.landing {
   background: var(--v2-bar) url("../img/entrance-bg.jpg") center / cover no-repeat;
 }
 @media (max-width: 800px) {
-  .landing,
-  .entrance-photo { background-image: url("../img/entrance-bg-mobile.jpg"); }
+  .landing { background-image: url("../img/entrance-bg-mobile.jpg"); }
 }
 
 /* ---------- Landing page (slide 20) — overrides the slide-5 rules in site.css ---------- */
-.landing-panel,
-.entrance-panel {
+.landing-panel {
   width: min(var(--col), 100%);
   width: min(100%, max(var(--col), 50.2%));
   background: var(--v2-panel-alpha);
@@ -57,8 +55,15 @@
   overflow: hidden;
   isolation: isolate;
 }
+/* Slide 23: a pale-to-pink gradient with the birds-of-paradise cut-out
+   standing along the bottom edge, full width (never shorter than ~60% of the
+   screen, so on phones it is cropped at the sides instead). */
 .entrance-photo {
   position: absolute; inset: 0;
+  background:
+    url("../img/entrance-birds.webp") center bottom / max(100%, 118vh) auto no-repeat,
+    linear-gradient(to bottom, #EFE6E6 0%, #DDBBC9 35%, #DDBBC9 100%);
+  transform-origin: 50% 100%;
   transform: scale(calc(1 + var(--e) * 0.06));
   will-change: transform;
 }
@@ -66,15 +71,28 @@
   position: absolute; top: 0; bottom: 0; left: 0; right: 0;
   margin: 0 auto;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 0 1.5rem 12vh;
-  padding-bottom: calc(12vh + 100lvh - 100svh);
+  /* Names sit a little below the middle, over the flowers (slide 23). */
+  padding: 10vh 1.5rem 0;
+  padding-bottom: calc(100lvh - 100svh);
   text-align: center;
+  color: #fff;
   /* Box and text leave a little ahead of the pink wash. */
   opacity: calc(1 - var(--p) * 1.5);
   transform: translateY(calc(var(--e) * -4vh));
   will-change: opacity, transform;
 }
-.entrance-names { animation: entrance-in 1.4s ease-out backwards; }
+.entrance-names {
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(45, 74, 50, 0.35);
+  animation: entrance-in 1.4s ease-out backwards;
+}
+@media (max-width: 800px) {
+  .entrance-photo {
+    background-image:
+      url("../img/entrance-birds-mobile.webp"),
+      linear-gradient(to bottom, #EFE6E6 0%, #DDBBC9 35%, #DDBBC9 100%);
+  }
+}
 
 .entrance-continue {
   position: absolute; left: 0; right: 0;
