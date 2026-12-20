@@ -33,7 +33,6 @@ MENU_LABEL = "Menú"
 
 POPUP = {
     "rsvp_button": "RSVP",
-    "update_link": "O haga clic aquí para actualizar su RSVP",
     "close_label": "Cerrar",
 }
 

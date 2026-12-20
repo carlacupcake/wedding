@@ -64,8 +64,8 @@ a { color: var(--link); }
 strong { font-weight: 700; }
 sup { font-size: 0.6em; line-height: 0; }
 /* Highlights inside the sage note boxes ("do not", the day-pass price): the same
-   light pink as the footer email, since the dark pink is muddy on sage. */
-.warn { color: var(--v2-pink-on-dark); font-weight: 700; }
+   light cream as text on the olive bands, since pinks are hard to read on sage. */
+.warn { color: var(--v2-on-olive); font-weight: 700; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -295,7 +295,7 @@ main { position: relative; }
 }
 .callout { margin: 2.2rem auto 0; max-width: 600px; }
 .callout p + p { margin-top: 0.75rem; }
-.callout strong { color: var(--v2-pink-on-dark); }
+.callout strong { color: var(--v2-on-olive); }
 
 #registry .tagline { font-size: 1.2rem; line-height: 1.5; color: var(--v2-muted); margin-bottom: 0.3rem; }
 #registry .note { color: var(--v2-muted); }
@@ -478,44 +478,50 @@ main { position: relative; }
 }
 .popup[hidden] { display: none; }
 .popup.open { opacity: 1; visibility: visible; }
+/* Pop-up card (slide 22): the muted birds-of-paradise photo, names in cream,
+   light pink RSVP button, pink X in the top-right corner. */
 .popup-card {
   position: relative;
   width: min(642px, 100%);
-  padding: 3.6rem 1.5rem 2.4rem;
-  background: var(--v2-olive);
-  outline: 1px solid var(--v2-bar); outline-offset: -10px;
+  aspect-ratio: 1148 / 757;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(1.2rem, 4vw, 2rem);
+  padding: 2rem 1.5rem;
+  background: #84827B url("../img/popup-card.jpg") center / cover no-repeat;
   text-align: center;
   box-shadow: 0 20px 60px rgba(0,0,0,0.3);
   transform: translateY(16px) scale(0.98);
   transition: transform 0.35s ease;
 }
 .popup.open .popup-card { transform: none; }
-.popup-names { font-family: var(--font-names); font-weight: 400; font-size: clamp(2.6rem, 7.5vw, 3.8rem); line-height: 1.1; color: var(--v2-on-olive); }
+.popup-names {
+  font-family: var(--font-names); font-weight: 400;
+  font-size: clamp(2.6rem, 7.5vw, 3.8rem); line-height: 1.1;
+  color: #FFFBF5;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);   /* keeps the names crisp over the petals */
+}
 .popup-names span { display: block; }
 .popup-names .year { font-size: 0.62em; margin-top: 0.15em; }
-.popup .btn { margin-top: 1.9rem; background: var(--v2-bar); color: var(--ink); }
-.popup .btn:hover { background: #F3D6DC; }
-.popup .btn:focus-visible { outline-color: var(--pink); }
-.popup-update {
-  display: inline-block; margin-top: 0.9rem; padding: 0.4rem 0.2rem;
-  background: none; border: 0; cursor: pointer;
-  font-family: var(--font-body); font-size: 0.85rem; color: var(--pink);
-  text-decoration: none;
-}
-.popup-update:hover { text-decoration: underline; }
-.popup-update:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.popup .btn { background: #ECD3CE; color: var(--ink); }
+.popup .btn:hover { background: #F3DEDA; }
+.popup .btn:focus-visible { outline-color: #FFFBF5; }
 .popup-close {
-  position: absolute; top: 1rem; right: 1rem;
+  position: absolute; top: 0.75rem; right: 0.75rem;
   width: 44px; height: 44px;
   background: none; border: 0; cursor: pointer;
 }
 .popup-close::before, .popup-close::after {
   content: ""; position: absolute; left: 50%; top: 50%;
-  width: 28px; height: 1.5px; border-radius: 1px; background: var(--pink);
+  width: 28px; height: 2px; border-radius: 1px;
+  background: var(--pink);
+  box-shadow: 0 0 0 1px rgba(239, 230, 230, 0.85);   /* thin light edge, as on the slide */
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .popup-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.popup-close:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.popup-close:focus-visible { outline: 2px solid #FFFBF5; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .popup-card { aspect-ratio: auto; min-height: 320px; }
+}
 
 /* =========================================================
    Small screens: bands stack (photo above text)
