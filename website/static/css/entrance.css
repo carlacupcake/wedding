@@ -1,33 +1,42 @@
 /* =========================================================
-   Entrance (design_exploration.pptx slides 20–23)
-   - Landing page "/" (slide 20): birds-of-paradise photo, translucent green column,
-     names, English / Español.
-   - Entrance hero at the top of /en/ and /es/ (slide 23: gradient + flower
-     cut-out, white names, no green column) that dissolves into the
-     pink menu bar (slide 22) as the visitor scrolls or clicks "Continue".
-   The landing's green column is 6.69 of the slide's 13.33 in (≈50.2%), never narrower
-   than the 640px content column, and full width on phones.
+   Entrance (design_exploration.pptx slides 22–23)
+   - Landing page "/" (slide 22) and the entrance hero at the top of /en/ and
+     /es/ (slide 23) share one look: solid menu-bar pink (#EEC7CF on the slide)
+     with the birds-of-paradise cut-out standing along the bottom edge, full
+     width (it fills ~90% of the slide's height), and white names a little
+     below the middle. The landing has English / Español stacked underneath;
+     the entrance has "Continue" and dissolves into the pink menu bar as the
+     visitor scrolls or clicks.
+   On narrow/tall screens the cut-out never gets shorter than ~60% of the
+   screen; it is cropped at the sides instead.
    ========================================================= */
 
-.landing {
-  background: var(--v2-bar) url("../img/entrance-bg.jpg") center / cover no-repeat;
+.landing,
+.entrance-photo {
+  background: var(--v2-bar) url("../img/entrance-birds.webp") center bottom / max(100%, 118vh) auto no-repeat;
 }
 @media (max-width: 800px) {
-  .landing { background-image: url("../img/entrance-bg-mobile.jpg"); }
+  .landing,
+  .entrance-photo { background-image: url("../img/entrance-birds-mobile.webp"); }
+}
+.landing-names,
+.entrance-names {
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(45, 74, 50, 0.35);   /* keeps the white names crisp over pale petals */
 }
 
-/* ---------- Landing page (slide 20) — overrides the slide-5 rules in site.css ---------- */
+/* ---------- Landing page (slide 22) — overrides the slide-5 rules in site.css ---------- */
 .landing-panel {
-  width: min(var(--col), 100%);
-  width: min(100%, max(var(--col), 50.2%));
-  background: var(--v2-panel-alpha);
+  width: 100%;
+  background: none;
+  padding: 10vh 1.5rem 0;                  /* names sit a little below the middle, as on the slide */
 }
-.landing-langs { gap: 2rem; }
+.landing-langs { flex-direction: column; align-items: center; gap: 0.9rem; margin-top: 1.5rem; }
 .landing .btn { background: var(--v2-bg); color: var(--ink); }
 .landing .btn:hover { background: #F7F0F0; }
-.landing .btn:focus-visible { outline-color: var(--cream); }
+.landing .btn:focus-visible { outline-color: #fff; }
 
-/* ---------- Entrance hero (slide 21) ----------
+/* ---------- Entrance hero (slide 23) ----------
    .entrance is a tall wrapper: one screen for the sticky stage plus
    --entrance-run of extra scroll during which the stage stays pinned and
    entrance.js moves --p from 0 to 1 (--e is the same value, eased).
@@ -55,14 +64,8 @@
   overflow: hidden;
   isolation: isolate;
 }
-/* Slide 23: a pale-to-pink gradient with the birds-of-paradise cut-out
-   standing along the bottom edge, full width (never shorter than ~60% of the
-   screen, so on phones it is cropped at the sides instead). */
 .entrance-photo {
   position: absolute; inset: 0;
-  background:
-    url("../img/entrance-birds.webp") center bottom / max(100%, 118vh) auto no-repeat,
-    linear-gradient(to bottom, #EFE6E6 0%, #DDBBC9 35%, #DDBBC9 100%);
   transform-origin: 50% 100%;
   transform: scale(calc(1 + var(--e) * 0.06));
   will-change: transform;
@@ -81,18 +84,7 @@
   transform: translateY(calc(var(--e) * -4vh));
   will-change: opacity, transform;
 }
-.entrance-names {
-  color: #fff;
-  text-shadow: 0 1px 14px rgba(45, 74, 50, 0.35);
-  animation: entrance-in 1.4s ease-out backwards;
-}
-@media (max-width: 800px) {
-  .entrance-photo {
-    background-image:
-      url("../img/entrance-birds-mobile.webp"),
-      linear-gradient(to bottom, #EFE6E6 0%, #DDBBC9 35%, #DDBBC9 100%);
-  }
-}
+.entrance-names { animation: entrance-in 1.4s ease-out backwards; }
 
 .entrance-continue {
   position: absolute; left: 0; right: 0;

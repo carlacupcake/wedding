@@ -120,15 +120,16 @@ DRESS_CODE = {
         {
             "event": "Welcome Dinner",
             "style": "Breezy Coastal Resort",
-            "details": "Sundresses, linen shirts, resort wear, sandals",
+            "details": "Sundresses, linen shirts,<br>resort wear, sandals",
         },
         {
             "event": "Wedding Ceremony",
             "style": "Formal Tropical",
-            "details": "Flowing gowns, suits or guayaberas, heels and dress shoes",
+            "details": "Flowing gowns, suits or guayaberas,<br>heels and dress shoes",
         },
     ],
-    # Shown under the two columns (slide 30).
+    # Shown under the two columns (slide 30). The <br> in each "details" keeps both
+    # columns at two lines.
     "notes": [
         "Consider bright, happy colors—like hibiscus coral, sunny mango, lagoon blue, "
         "bougainvillea pink, and lush greens—as well as bold floral prints and fun tropical patterns.",

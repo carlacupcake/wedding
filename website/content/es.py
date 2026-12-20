@@ -120,12 +120,12 @@ DRESS_CODE = {
         {
             "event": "Cena de bienvenida",
             "style": "Costero y fresco",
-            "details": "Vestidos ligeros, camisas de lino, ropa de playa elegante, sandalias",
+            "details": "Vestidos ligeros, camisas de lino,<br>ropa de playa elegante, sandalias",
         },
         {
             "event": "Ceremonia de boda",
             "style": "Formal tropical",
-            "details": "Vestidos largos y vaporosos, trajes o guayaberas, tacones y zapatos de vestir",
+            "details": "Vestidos largos y vaporosos, trajes o guayaberas,<br>tacones y zapatos de vestir",
         },
     ],
     "notes": [
