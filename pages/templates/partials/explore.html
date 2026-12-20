@@ -1,0 +1,9 @@
+{# Explore Cozumel (slides 28–30). Owned by the explore work. #}
+  <section class="section reveal" id="explore">
+  <h2 class="section-heading">{{ t.explore.heading }}</h2>
+  {% for p in t.explore.intro %}<p class="body">{{ p | safe }}</p>{% endfor %}
+  <img class="divider-sun" src="{{ root }}static/img/divider-sun.webp" alt="" width="1300" height="110">
+  <ul class="explore-list">
+    {% for item in t.explore["items"] %}<li>{{ item | safe }}</li>{% endfor %}
+  </ul>
+</section>

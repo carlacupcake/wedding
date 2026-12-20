@@ -27,6 +27,18 @@
   --font-caps: 'Cinzel', 'Perpetua Titling MT', Georgia, serif;
   --font-body: 'Tenor Sans', 'Kannada MN', 'Optima', 'Segoe UI', sans-serif;
 
+  /* ---- v2 palette (design_exploration.pptx slides 20–36) ---- */
+  --v2-bg: #EFE6E6;          /* page background */
+  --v2-bar: #EDC7CF;         /* pink menu bar, explore cards, note boxes */
+  --v2-brand: #AE7C6E;       /* "Carla & Pablo" in the bar, sub-headings, thin rules */
+  --v2-muted: #996D61;       /* nav links, registry tagline */
+  --v2-olive: #485F35;       /* photo bands, buttons, footer */
+  --v2-on-olive: #EFE6E6;    /* text on olive */
+  --v2-link-on-olive: #87A9BE;
+  --v2-heading: #2D4A32;     /* section headings on the light background */
+  --v2-warn: #C65C7B;        /* "do not", "$90 (USD)", "two" */
+  --v2-panel-alpha: rgba(45, 74, 50, 0.53);  /* translucent green column on the entrance */
+
   --nav-h: 58px;
   --col: 640px;         /* content column = the green panel width on slide 5 */
 }

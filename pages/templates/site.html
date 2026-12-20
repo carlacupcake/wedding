@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {# Main site (slides 7–18). All copy comes from website/content/<lang>.py. #}
 {% block body %}
+{% include "partials/entrance.html" %}
+
 <header class="nav" id="nav">
   <a class="nav-brand" href="#venue">{{ t.brand | safe }}</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">{{ t.menu_label }}</button>
@@ -72,14 +74,7 @@
     </div>
   </section>
 
-  <section class="section reveal" id="explore">
-    <h2 class="section-heading">{{ t.explore.heading }}</h2>
-    {% for p in t.explore.intro %}<p class="body">{{ p | safe }}</p>{% endfor %}
-    <img class="divider-sun" src="{{ root }}static/img/divider-sun.webp" alt="" width="1300" height="110">
-    <ul class="explore-list">
-      {% for item in t.explore["items"] %}<li>{{ item | safe }}</li>{% endfor %}
-    </ul>
-  </section>
+  {% include "partials/explore.html" %}
 
   <section class="section reveal" id="registry">
     <h2 class="section-heading">{{ t.registry.heading }}</h2>
@@ -149,5 +144,7 @@
   };
 </script>
 <script src="{{ root }}static/js/site.js" defer></script>
+<script src="{{ root }}static/js/entrance.js" defer></script>
+<script src="{{ root }}static/js/explore.js" defer></script>
 <script src="{{ root }}static/js/rsvp.js" defer></script>
 {% endblock %}
