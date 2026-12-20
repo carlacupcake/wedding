@@ -35,6 +35,7 @@
   --v2-olive: #485F35;       /* photo bands, buttons, footer */
   --v2-on-olive: #EFE6E6;    /* text on olive */
   --v2-link-on-olive: #87A9BE;
+  --v2-sage: #98AC76;        /* note boxes and Explore cards (changed from pink in the deck) */
   --v2-heading: #2D4A32;     /* section headings on the light background */
   --v2-warn: #C65C7B;        /* "do not", "$90 (USD)", "two" */
   --v2-panel-alpha: rgba(45, 74, 50, 0.53);  /* translucent green column on the entrance */
@@ -264,9 +265,9 @@ main { position: relative; }
 .travel-panel .section-heading { margin-bottom: 1.1rem; }
 .travel-panel .note-box { margin-top: 1.8rem; max-width: 570px; }
 
-/* ---------- Pink note boxes (Travel, Accommodations) ---------- */
+/* ---------- Sage note boxes (Travel, Accommodations) ---------- */
 .note-box {
-  background: var(--v2-bar);
+  background: var(--v2-sage);
   color: var(--ink);
   border-radius: 14px;
   padding: 0.8rem 1.6rem;

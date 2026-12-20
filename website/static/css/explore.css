@@ -1,7 +1,7 @@
 /* Explore Cozumel carousel rows (slides 28–30).
    Slide geometry (13.33in wide): heading Perpetua Titling 44pt; rows 2.87in tall
    (= 21.5vw) touching each other; each item is a photo at row height followed by
-   a square pink card with Kannada MN 12pt text, line-height 150%.
+   a square sage card with Kannada MN 12pt text, line-height 150%.
    Default (no JS / reduced motion): rows scroll sideways. explore.js adds
    .is-animated once it has cloned the sets and measured the loop distance. */
 
@@ -66,7 +66,7 @@
   flex: none;
   width: var(--explore-h);
   height: var(--explore-h);
-  background: var(--v2-bar);
+  background: var(--v2-sage);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,9 +88,9 @@
 
 .explore-card strong { font-weight: 700; }
 
-/* #6E90B9 on the slide is too faint on pink; darker blue keeps ~4.7:1 contrast. */
+/* #6E90B9 on the slide is too faint on the sage card; this navy keeps ~4.6:1 contrast. */
 .explore-card a {
-  color: #36598A;
+  color: #1F3A66;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
