@@ -306,9 +306,22 @@ main { position: relative; }
 }
 .registry-gift .btn:hover, .rsvp-field .btn:hover, .rsvp-submit .btn:hover { background: var(--v2-olive-dark); }
 
-/* ---------- Engagement photos (slides 32–35): carousel on an olive band ---------- */
-.photos-section { padding: clamp(2.2rem, 4.5vw, 3.2rem) 0 clamp(1.2rem, 2vw, 1.6rem); }
-.photos-section .section-heading { padding: 0 1.5rem; margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+/* ---------- Engagement photos (new slide 32): olive band, heading on the left
+   ~38%, the drifting carousel filling the rest (photos ~90% of the band height). ---------- */
+.photos-section {
+  display: flex; align-items: center;
+  margin-top: clamp(2rem, 5.7vw, 4.5rem);
+  padding: clamp(1rem, 2.25vw, 1.9rem) 0 clamp(0.8rem, 1.75vw, 1.5rem);
+}
+.photos-section .section-heading {
+  flex: 0 0 38%;
+  margin: 0;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  text-align: center;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.photos-section .carousel { flex: 1 1 auto; min-width: 0; }
 .carousel {
   overflow-x: auto; overflow-y: hidden;
   scrollbar-width: none; -ms-overflow-style: none;
@@ -322,7 +335,7 @@ main { position: relative; }
 .carousel.dragging img { pointer-events: none; }
 .carousel-track { display: flex; gap: 9px; width: max-content; }
 .carousel-track img {
-  height: clamp(280px, 34vw, 456px); width: auto; max-width: none;
+  height: clamp(260px, 35.6vw, 540px); width: auto; max-width: none;
   user-select: none; -webkit-user-drag: none;
 }
 
@@ -505,6 +518,9 @@ main { position: relative; }
    Small screens: bands stack (photo above text)
    ========================================================= */
 @media (max-width: 760px) {
+  .photos-section { flex-direction: column; align-items: stretch; padding-top: 2rem; }
+  .photos-section .section-heading { flex: none; margin-bottom: 1.2rem; }
+  .photos-section .carousel { width: 100%; }
   .band-portrait .band-inner { flex-direction: column; padding-left: 0; }
   .band-photo { width: 100%; aspect-ratio: 4 / 3; max-height: 62vh; }
   #venue .band-photo { object-position: 50% 42%; }
