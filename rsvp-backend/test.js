@@ -53,6 +53,13 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(__dirname, "Code.gs"), "utf8"), sandbox);
+// How each made-up party is looked up on the site (first name + last name).
+const P = {
+  AA11: { first: "Jane", last: "Doe" },
+  BB22: { first: "José", last: "Vélez Sánchez" },
+  CC33: { first: "Mary", last: "O'Brien-Smith" },
+  DD44: { first: "Jose", last: "Velez Garcia" },
+};
 const get = (params) => JSON.parse(sandbox.doGet({ parameter: params }).getContent());
 
 let passed = 0;
@@ -66,27 +73,49 @@ test("placeholders from the real sheet are recognised", () => {
     assert.ok(sandbox.isPlaceholderName(n), n));
   assert.ok(!sandbox.isPlaceholderName("Kidd Smith"));
 });
-test("code lookup ignores case, spaces and dashes; flights not treated as names", () => {
-  const r = get({ code: " bb-22 " });
+test("name lookup ignores case, accents and punctuation; flights not treated as names", () => {
+  const r = get({ first: "  jose ", last: "VELEZ-sanchez" });
   assert.strictEqual(r.valid, true);
   assert.deepStrictEqual(r.names, ["José Pablo Vélez Sánchez"]); // "Plus 1?" placeholder dropped
   assert.strictEqual(r.language, "Spanish");
   assert.strictEqual(r.formUrl, "https://stored/BB22"); // UrlFetch offline → column J fallback
+  assert.strictEqual(r.code, undefined);
 });
 test("placeholder guests are hidden from the response", () => {
-  assert.deepStrictEqual(get({ code: "CC33" }).names, ["Mary O'Brien-Smith"]);
+  assert.deepStrictEqual(get(P.CC33).names, ["Mary O'Brien-Smith"]);
 });
-test("unknown / missing codes", () => {
-  assert.strictEqual(get({ code: "ZZ99" }).error, "not_found");
-  assert.strictEqual(get({ code: "" }).error, "missing_code");
-  assert.strictEqual(get({}).error, "missing_code");
+test("name matching: middle names, one or both surnames, particles", () => {
+  const m = sandbox.nameMatchScore;
+  assert.ok(m("José", "Vélez", "José Pablo Vélez Sánchez") > 0);
+  assert.ok(m("Pablo", "Vélez", "José Pablo Vélez Sánchez") > 0);      // goes by the middle name
+  assert.ok(m("Jose", "Velez Restrepo", "José Pablo Vélez Sánchez") > 0); // extra surname typed
+  assert.ok(m("María", "de la Cruz", "María de la Cruz") > 0);
+  assert.ok(m("Maria", "Cruz", "María de la Cruz") > 0);
+  assert.strictEqual(m("Vélez", "Vélez", "Vélez Sánchez"), 0);          // same word can't be both
+  assert.strictEqual(m("Jane", "Smith", "Jane Doe"), 0);
+  assert.strictEqual(m("Doe", "Jane", "Jane Doe"), 0);                   // swapped
+  assert.strictEqual(m("Maria", "Lopez", "Maria"), 0);                   // sheet has no last name
 });
-test("there is no lookup by name", () => {
-  assert.strictEqual(get({ name: "Jane Doe" }).error, "missing_code");
+test("unknown / missing names", () => {
+  assert.strictEqual(get({ first: "Nobody", last: "Here" }).error, "not_found");
+  assert.strictEqual(get({ first: "Jane", last: "" }).error, "missing_name");
+  assert.strictEqual(get({ first: "", last: "Doe" }).error, "missing_name");
+  assert.strictEqual(get({}).error, "missing_name");
+});
+test("two parties sharing a name → ambiguous; the full surname picks one", () => {
+  assert.strictEqual(get({ first: "José", last: "Vélez" }).error, "ambiguous");
+  assert.deepStrictEqual(get({ first: "José", last: "Vélez Sánchez" }).names, ["José Pablo Vélez Sánchez"]);
+  assert.deepStrictEqual(get({ first: "José", last: "Vélez García" }).names, ["Jose Velez Garcia"]);
+});
+test("codes can no longer be used to look up a party", () => {
+  assert.strictEqual(get({ code: "AA11" }).error, "missing_name");
+});
+test("placeholder names never match", () => {
+  assert.strictEqual(get({ first: "Plus", last: "1" }).error, "not_found");
 });
 test("after-party flag comes from the Yes (*) / No (~) column", () => {
-  assert.strictEqual(get({ code: "AA11" }).afterPartyInvited, true);
-  assert.strictEqual(get({ code: "DD44" }).afterPartyInvited, false);
+  assert.strictEqual(get(P.AA11).afterPartyInvited, true);
+  assert.strictEqual(get(P.DD44).afterPartyInvited, false);
 });
 test("pre-filled URL is built from the form schema when reachable", () => {
   // Minimal FB_PUBLIC_LOAD_DATA_: section 1 = code + bucket choice; section 2 = place-card name.
@@ -97,7 +126,7 @@ test("pre-filled URL is built from the form schema when reachable", () => {
     [0, "Please enter your name as it will appear on the place card", "", 0, [[333]]],
   ], null, null, null, null, null, null, "Title"]];
   fetchHtml = "<script>var FB_PUBLIC_LOAD_DATA_ = " + JSON.stringify(data) + ";</script>";
-  const url = get({ code: "AA11" }).formUrl;
+  const url = get(P.AA11).formUrl;
   assert.ok(url.includes("entry.111=AA11"), url);
   assert.ok(url.includes("entry.222=Bucket%201"), url);
   assert.ok(url.includes("entry.333=Jane%20Doe"), url);
@@ -114,7 +143,7 @@ test("form submit trigger marks the party submitted; lookup then returns the edi
     ],
   };
   sandbox.onRsvpSubmit({ response });
-  const r = get({ code: "AA11" });
+  const r = get(P.AA11);
   assert.strictEqual(r.submitted, true);
   assert.strictEqual(r.editUrl, "https://edit/r1");
   assert.strictEqual(r.formUrl, "");
@@ -129,7 +158,7 @@ test("responses with unknown or missing codes are ignored", () => {
   assert.strictEqual(writes.length, before);
 });
 test("only the matched party is returned", () => {
-  const r = get({ code: "AA11" });
+  const r = get(P.AA11);
   assert.ok(!JSON.stringify(r).includes("Mary"));
 });
 
@@ -213,7 +242,7 @@ const I = (it) => String(it.id);
 const post = (body) => JSON.parse(sandbox.doPost({ postData: { contents: JSON.stringify(body) } }).getContent());
 
 test("on-site form follows the bucket routing and marks branch sections conditional", () => {
-  const r = get({ code: "DD44" }); // bucket 1
+  const r = get(P.DD44); // bucket 1
   const pages = r.form.pages;
   assert.deepStrictEqual(pages.map((p) => p.title), ["Your RSVP", "Accommodation follow-up", "After party"]);
   assert.deepStrictEqual(pages[1].showIf, { item: I(fake.ids.accomA), values: ["No"] });
@@ -223,25 +252,25 @@ test("on-site form follows the bucket routing and marks branch sections conditio
 });
 test("a two-guest bucket gets its own section, names pre-filled in order", () => {
   values[3][6] = 2; // CC33 → bucket 2
-  const r = get({ code: "CC33" });
+  const r = get(P.CC33);
   assert.deepStrictEqual(r.form.pages.map((p) => p.title), ["Your party's RSVP", "After party"]);
   assert.strictEqual(r.answers[I(fake.ids.nameC1)], "Mary O'Brien-Smith");
   assert.strictEqual(r.answers[I(fake.ids.nameC2)], undefined); // "Wife" placeholder left blank
 });
 test("submit validates required answers, choices, and conditional sections", () => {
-  let r = post({ code: "DD44", answers: {} });
+  let r = post({ ...P.DD44, answers: {} });
   assert.strictEqual(r.error, "invalid");
   assert.ok(r.fields.includes(I(fake.ids.nameA)) && r.fields.includes(I(fake.ids.attendA)));
-  r = post({ code: "DD44", answers: { [I(fake.ids.nameA)]: "Jose", [I(fake.ids.attendA)]: "Maybe" } });
+  r = post({ ...P.DD44, answers: { [I(fake.ids.nameA)]: "Jose", [I(fake.ids.attendA)]: "Maybe" } });
   assert.deepStrictEqual(r.fields, [I(fake.ids.attendA)]); // not one of the choices
-  r = post({ code: "DD44", answers: { [I(fake.ids.nameA)]: "Jose", [I(fake.ids.attendA)]: "Yes", [I(fake.ids.accomA)]: "No" } });
+  r = post({ ...P.DD44, answers: { [I(fake.ids.nameA)]: "Jose", [I(fake.ids.attendA)]: "Yes", [I(fake.ids.accomA)]: "No" } });
   assert.deepStrictEqual(r.fields, [I(fake.ids.branchQ)]); // follow-up now required
-  assert.strictEqual(post({ code: "nope", answers: {} }).error, "not_found");
+  assert.strictEqual(post({ first: "No", last: "One", answers: {} }).error, "not_found");
 });
 test("submit creates a Form response with code + bucket, then edits it in place", () => {
   const answers = { [I(fake.ids.nameA)]: "Jose V.", [I(fake.ids.attendA)]: "Yes", [I(fake.ids.accomA)]: "Yes",
     [I(fake.ids.diet)]: ["Vegan", "No shellfish"], [I(fake.ids.branchQ)]: "1 night" /* hidden → ignored */ };
-  let r = post({ code: "dd-44", answers });
+  let r = post({ first: "jose", last: "velez-garcía", answers });
   assert.strictEqual(r.ok, true, JSON.stringify(r));
   assert.strictEqual(fake.responses.length, 1);
   const saved = fake.responses[0].values;
@@ -253,19 +282,19 @@ test("submit creates a Form response with code + bucket, then edits it in place"
   assert.strictEqual(values[4][10], "Submitted");
   assert.ok(String(values[4][12]).includes("edit2=resp1"));
   // Lookup now returns previous answers; resubmitting edits the same response.
-  const again = get({ code: "DD44" });
+  const again = get(P.DD44);
   assert.strictEqual(again.submitted, true);
   assert.strictEqual(again.answers[I(fake.ids.attendA)], "Yes");
-  r = post({ code: "DD44", answers: Object.assign({}, answers, { [I(fake.ids.attendA)]: "No" }) });
+  r = post({ ...P.DD44, answers: Object.assign({}, answers, { [I(fake.ids.attendA)]: "No" }) });
   assert.strictEqual(r.ok, true);
   assert.strictEqual(fake.responses.length, 1);
   assert.strictEqual(fake.responses[0].values.get(fake.ids.attendA.id), "No");
 });
 
 test("'No' to every main-event attendance question skips the rest of the form", () => {
-  const r = get({ code: "AA11" });
+  const r = get(P.AA11);
   assert.deepStrictEqual(r.form.decline, { items: [I(fake.ids.attendA)], afterItem: I(fake.ids.attendA) });
-  const res = post({ code: "AA11", answers: { [I(fake.ids.nameA)]: "Jane", [I(fake.ids.attendA)]: "No",
+  const res = post({ ...P.AA11, answers: { [I(fake.ids.nameA)]: "Jane", [I(fake.ids.attendA)]: "No",
     [I(fake.ids.accomA)]: "No" /* would normally require the branch question */ } });
   assert.strictEqual(res.ok, true, JSON.stringify(res));
   const saved = fake.responses[fake.responses.length - 1].values;

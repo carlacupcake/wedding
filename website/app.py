@@ -5,8 +5,8 @@ import content
 app = Flask(__name__, template_folder="../pages/templates", static_folder="static")
 
 # Replace with your deployed Google Apps Script Web App (/exec) URL -- see
-# rsvp-backend/README.md. rsvp.js looks parties up here (GET ?code=...) and then
-# sends guests to their pre-filled Google Form (or their edit-response link).
+# rsvp-backend/README.md. rsvp.js looks parties up here by name (GET ?first=...&last=...)
+# and shows their RSVP questions on the site.
 APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiCwi0Cwals9TCzxHAAQJZ9HB0YD3-950rgmd2fNa3E6nL_DAMPshNoxPLZ5sZCR3e/exec"
 
 # Replace with your Stripe Payment Link URL (Dashboard > Payment Links). It is a

@@ -3,8 +3,12 @@
  *
  * Paste this whole file over Code.gs in that sheet's Apps Script project
  * (Extensions → Apps Script). It keeps the existing Google Forms flow and adds:
- *   • Code lookup for the website (the code is printed on the invitation insert):
- *       GET <web app /exec URL>?code=AB12
+ *   • Name lookup for the website: guests type their first and last name
+ *     (Spanish site: primer nombre + primer apellido):
+ *       GET <web app /exec URL>?first=Jane&last=Doe
+ *     The "Code to Enter Site" column is still used, but only internally: it is the
+ *     party's ID, written into the forms' hidden "Party Code" question so each
+ *     response can be tied back to its Guest List row. Guests never see it.
  *   • The on-site RSVP form: the lookup also returns this party's questions (read from
  *     the Google Form with FormApp, following its section routing), and POSTs from the
  *     site are submitted into the Google Form — or edit the party's existing response.
@@ -13,7 +17,9 @@
  *
  * Guest List columns are found by their header text (row 1), so adding or moving
  * columns (e.g. the flight columns) no longer breaks anything. Guest names start in
- * the "Names" column and continue in the columns to its right.
+ * the "Names" column and continue in the columns to its right. Each guest who should
+ * be able to find the invitation needs a first AND last name there (run
+ * checkGuestNamesForLookup() to list the ones that don't).
  *
  * One-time setup (see rsvp-backend/README.md in the website repo):
  *   1. In each Google Form: Settings → Responses → turn on "Allow response editing".
@@ -64,6 +70,34 @@ function normalizeName(value) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+}
+
+// Small words inside names that guests may or may not type ("de la Cruz", "van Dyke").
+const NAME_PARTICLES = ["de", "del", "la", "las", "los", "y", "e", "da", "das", "do", "dos", "di", "van", "von", "der", "den", "st"];
+
+/** Name → comparable words, without particles: "María de la Luz Pérez-Gómez" → [maria, luz, perez, gomez]. */
+function nameTokens(value) {
+  return normalizeName(value).split(" ").filter((t) => t && NAME_PARTICLES.indexOf(t) === -1);
+}
+
+/**
+ * How well a typed first + last name matches one Guest List name (0 = no match).
+ * A match needs the first word of the typed first name somewhere in the guest's
+ * name, and at least one word of the typed last name among the guest's later words
+ * (so "Vélez" matches "José Pablo Vélez Sánchez", and so does "Vélez Restrepo" or
+ * "Pablo" + "Vélez"). The score is the number of typed words found, so typing more
+ * of a name (e.g. both surnames) picks the right party when several share a name.
+ */
+function nameMatchScore(first, last, fullName) {
+  const ft = nameTokens(first), lt = nameTokens(last), nt = nameTokens(fullName);
+  if (!ft.length || !lt.length || nt.length < 2) return 0;
+  // Positions of the guest's words that the typed first name / last name hit.
+  const firstAt = nt.map((t, i) => (t === ft[0] ? i : -1)).filter((i) => i !== -1);
+  const lastAt = nt.map((t, i) => (i > 0 && lt.indexOf(t) !== -1 ? i : -1)).filter((i) => i !== -1);
+  // Need a first-name word and a different, later-in-the-list surname word.
+  if (!firstAt.some((f) => lastAt.some((l) => l !== f))) return 0;
+  const typed = ft.concat(lt);
+  return typed.filter((t) => nt.indexOf(t) !== -1).length;
 }
 
 /** "Plus 1", "Plus 1?", "Wife", "Husband", "Guest", "Kid 2", "Child", "Acompañante"… */
@@ -529,7 +563,7 @@ function submitToForm_(party, structure, clean) {
 /* Web app endpoint used by carlaandpablo.com                          */
 /* ------------------------------------------------------------------ */
 
-/** Party codes are compared without case, spaces or dashes ("ab-12 " → "AB12"). */
+/** Party codes (internal IDs) are compared without case, spaces or dashes ("ab-12 " → "AB12"). */
 function normalizeCode(value) {
   return String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
@@ -540,19 +574,47 @@ function partyByCode_(code) {
 }
 
 /**
- * GET ?code=AB12   (the code printed on the invitation insert)
+ * The party a typed first + last name belongs to.
+ * → { party } | { error: "missing_name" | "not_found" | "ambiguous" }
+ * "ambiguous" = two or more parties match equally well; the site then asks for the
+ * full last name (both surnames), which usually settles it.
+ */
+function findPartyByName_(first, last) {
+  if (!nameTokens(first).length || !nameTokens(last).length) return { error: "missing_name" };
+  const { parties } = readParties_();
+  let best = 0, matches = [];
+  parties.forEach((party) => {
+    const score = Math.max(0, ...party.names.filter((n) => !isPlaceholderName(n)).map((n) => nameMatchScore(first, last, n)));
+    if (!score) return;
+    if (score > best) { best = score; matches = [party]; }
+    else if (score === best) matches.push(party);
+  });
+  if (!matches.length) return { error: "not_found" };
+  if (matches.length > 1) return { error: "ambiguous" };
+  return { party: matches[0] };
+}
+
+function nameParams_(src) {
+  src = src || {};
+  return { first: String(src.first || "").slice(0, 80), last: String(src.last || "").slice(0, 80) };
+}
+
+/**
+ * GET ?first=Jane&last=Doe
  * → { valid:true, submitted, names, language, afterPartyInvited, lastUpdated,
  *     formUrl, editUrl,            ← plain Google Form links (fallback)
  *     form: { pages:[...] } | null, answers: { itemId: value } }
- * → { valid:false, error:"missing_code" | "not_found" | "server_error" }
- * Only the matched party is ever returned. There is deliberately no lookup by name.
+ * → { valid:false, error:"missing_name" | "not_found" | "ambiguous" | "server_error" }
+ * Only the single matched party is ever returned (never a list of possible matches),
+ * and never its internal party code.
  */
 function doGet(e) {
   try {
-    const code = normalizeCode(e && e.parameter && e.parameter.code);
-    if (!code) return jsonOut_({ valid: false, error: "missing_code" });
-    const party = partyByCode_(code);
-    if (!party) return jsonOut_({ valid: false, error: "not_found" });
+    const typed = nameParams_(e && e.parameter);
+    const found = findPartyByName_(typed.first, typed.last);
+    if (found.error) return jsonOut_({ valid: false, error: found.error });
+    const party = found.party;
+    const code = normalizeCode(party.code);
 
     const names = party.names.filter((n) => !isPlaceholderName(n));
     const submitted = party.status === STATUS_SUBMITTED && !!party.editUrl;
@@ -585,22 +647,24 @@ function doGet(e) {
 }
 
 /**
- * POST (Content-Type: text/plain) body: {"code":"AB12","answers":{"<itemId>": "Yes", ...}}
+ * POST (Content-Type: text/plain) body: {"first":"Jane","last":"Doe","answers":{"<itemId>": "Yes", ...}}
+ * The party is looked up again from the name, exactly as in doGet.
  * → { ok:true, editUrl, lastUpdated }
- * → { ok:false, error:"missing_code" | "not_found" | "invalid" | "busy" | "server_error", fields? }
+ * → { ok:false, error:"missing_name" | "not_found" | "ambiguous" | "invalid" | "busy" | "server_error", fields? }
  */
 function doPost(e) {
   let body;
   try { body = JSON.parse((e && e.postData && e.postData.contents) || "{}"); }
   catch (_) { return jsonOut_({ ok: false, error: "invalid" }); }
 
-  const code = normalizeCode(body.code);
-  if (!code) return jsonOut_({ ok: false, error: "missing_code" });
+  const typed = nameParams_(body);
+  if (!nameTokens(typed.first).length || !nameTokens(typed.last).length) return jsonOut_({ ok: false, error: "missing_name" });
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return jsonOut_({ ok: false, error: "busy" });
   try {
-    const party = partyByCode_(code);
-    if (!party) return jsonOut_({ ok: false, error: "not_found" });
+    const found = findPartyByName_(typed.first, typed.last);
+    if (found.error) return jsonOut_({ ok: false, error: found.error });
+    const party = found.party;
     const structure = siteFormStructure_(party.language);
     const pages = partyPages_(structure, party.bucket);
     const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
@@ -711,6 +775,7 @@ function onOpen() {
     .addItem("Install RSVP Triggers (once)", "installRsvpTriggers")
     .addItem("Sync Existing Responses", "syncExistingResponses")
     .addItem("Check All Form Buckets (log)", "debugAllBuckets")
+    .addItem("Check Guest Names for Website Lookup (log)", "checkGuestNamesForLookup")
     .addItem("Clear Schema Cache", "clearFormSchemaCache")
     .addToUi();
 }
@@ -747,8 +812,34 @@ function debugPrintSchemas() {
 
 /** Run from the editor: logs what the website would get for a name. */
 function testLookup() {
-  const code = "AB12"; // replace with a real code from the Guest List
-  Logger.log(doGet({ parameter: { code: code } }).getContent());
+  const first = "Jane", last = "Doe"; // replace with a real guest from the Guest List
+  Logger.log(doGet({ parameter: { first: first, last: last } }).getContent());
+}
+
+/**
+ * Run from the editor: lists Guest List names the website can't find (no last name,
+ * e.g. just "Maria"), and names shared by more than one party. Placeholders like
+ * "Plus 1" are skipped. The results only appear in the editor's execution log.
+ */
+function checkGuestNamesForLookup() {
+  const { parties } = readParties_();
+  const seen = {};
+  let problems = 0;
+  parties.forEach((party) => {
+    const real = party.names.filter((n) => !isPlaceholderName(n));
+    if (!real.length) { Logger.log("Row " + party.rowNumber + ": no guest names"); problems++; }
+    real.forEach((n) => {
+      const t = nameTokens(n);
+      if (t.length < 2) { Logger.log("Row " + party.rowNumber + ": \"" + n + "\" has no last name, so it can't be looked up"); problems++; return; }
+      const key = t[0] + " " + t[t.length - 1];
+      if (seen[key] && seen[key] !== party.rowNumber) {
+        Logger.log("Rows " + seen[key] + " and " + party.rowNumber + ": \"" + n + "\" shares a first + last name with another party (they'll be asked for the full name)");
+        problems++;
+      }
+      seen[key] = seen[key] || party.rowNumber;
+    });
+  });
+  Logger.log(problems ? problems + " thing(s) to look at." : "Every guest can be looked up by first + last name.");
 }
 
 /**
@@ -778,11 +869,12 @@ function debugAllBuckets() {
   });
 }
 
-/** Run from the editor: logs the sections/questions the website would show for a code. */
+/** Run from the editor: logs the sections/questions the website would show for a guest. */
 function debugSiteForm() {
-  const code = "AB12"; // replace with a real code from the Guest List
-  const party = partyByCode_(normalizeCode(code));
-  if (!party) { Logger.log("No party with code " + code); return; }
+  const first = "Jane", last = "Doe"; // replace with a real guest from the Guest List
+  const found = findPartyByName_(first, last);
+  if (found.error) { Logger.log(first + " " + last + ": " + found.error); return; }
+  const party = found.party;
   clearFormSchemaCache();
   const pages = partyPages_(siteFormStructure_(party.language), party.bucket);
   pages.forEach((p) => {

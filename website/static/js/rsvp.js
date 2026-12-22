@@ -1,16 +1,16 @@
-/* RSVP: find the invitation by the code on the insert, then show that party's
+/* RSVP: find the invitation by the guest's first + last name, then show that party's
    RSVP questions right here on the site, in the site's own style.
 
    Backend: the Apps Script web app bound to the wedding planning sheet
    (rsvp-backend/Code.gs). RSVP_CONFIG.appsScriptUrl is its /exec URL.
-     GET  <url>?code=AB12
+     GET  <url>?first=Jane&last=Doe
        → { valid:true, submitted, names:[...], lastUpdated,
            form: { pages:[{ id, title, description, showIf?, items:[...] }] } | null,
            answers: { <itemId>: value },
            formUrl, editUrl }                         ← plain Google Form links (fallback)
-       → { valid:false, error:"missing_code" | "not_found" | "server_error" }
+       → { valid:false, error:"missing_name" | "not_found" | "ambiguous" | "server_error" }
      POST <url>  (Content-Type: text/plain — avoids a CORS preflight Apps Script can't answer)
-       body {"code":"AB12","answers":{...}}
+       body {"first":"Jane","last":"Doe","answers":{...}}   (the party is looked up again)
        → { ok:true, editUrl, lastUpdated } | { ok:false, error, fields? }
    The questions themselves (and their language) come from the Google Form, so editing
    the Form changes the site's form too.
@@ -21,13 +21,14 @@
   var cfg = window.RSVP_CONFIG;
   var s = cfg.strings;
   var lookupForm = document.getElementById("rsvp-lookup");
-  var input = document.getElementById("rsvp-code");
+  var firstInput = document.getElementById("rsvp-first");
+  var lastInput = document.getElementById("rsvp-last");
   var lookupButton = lookupForm.querySelector("button");
   var statusEl = document.getElementById("rsvp-status");
   var partyEl = document.getElementById("rsvp-party");
-  var STORAGE_KEY = "cp_rsvp_code";
+  var STORAGE_KEY = "cp_rsvp_name";
   var configured = cfg.appsScriptUrl && cfg.appsScriptUrl.indexOf("YOUR_DEPLOYMENT_ID") === -1;
-  var current = null; // { code, data }
+  var current = null; // { first, last, data }
 
   /* ---------- helpers ---------- */
   function esc(value) {
@@ -57,10 +58,11 @@
   function asList(v) { return Array.isArray(v) ? v : v == null || v === "" ? [] : [v]; }
 
   /* ---------- lookup ---------- */
-  function lookUp(code) {
-    var clean = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!clean) { setStatus(statusEl, s.error_missing_code, true); return; }
-    input.value = clean;
+  function tidy(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+  function lookUp(first, last) {
+    first = tidy(first); last = tidy(last);
+    firstInput.value = first; lastInput.value = last;
+    if (!first || !last) { setStatus(statusEl, s.error_missing_name, true); return; }
     partyEl.innerHTML = "";
     if (!configured) {
       console.warn("RSVP: APPS_SCRIPT_URL in website/app.py is still the placeholder. " +
@@ -70,13 +72,13 @@
     }
     setStatus(statusEl, s.looking_up);
     lookupButton.disabled = true;
-    fetch(cfg.appsScriptUrl + "?code=" + encodeURIComponent(clean))
+    fetch(cfg.appsScriptUrl + "?first=" + encodeURIComponent(first) + "&last=" + encodeURIComponent(last))
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (!data.valid) { setStatus(statusEl, s["error_" + data.error] || s.error, true); return; }
-        try { localStorage.setItem(STORAGE_KEY, clean); } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ first: first, last: last })); } catch (_) {}
         setStatus(statusEl, "");
-        current = { code: clean, data: data };
+        current = { first: first, last: last, data: data };
         if (data.form && data.form.pages && data.form.pages.length) renderForm(data);
         else renderLinkOnly(data);
       })
@@ -347,7 +349,7 @@
     fetch(cfg.appsScriptUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ code: current.code, answers: result.answers })
+      body: JSON.stringify({ first: current.first, last: current.last, answers: result.answers })
     })
       .then(function (res) { return res.json(); })
       .then(function (r) {
@@ -371,12 +373,16 @@
 
   lookupForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    lookUp(input.value);
+    lookUp(firstInput.value, lastInput.value);
   });
 
-  // Pre-fill the code a returning guest used last time (handy for updates).
+  // Pre-fill the name a returning guest used last time on this device (handy for updates).
   try {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && !input.value) input.value = saved;
+    localStorage.removeItem("cp_rsvp_code");   // from the old code-based lookup
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && !firstInput.value && !lastInput.value) {
+      firstInput.value = saved.first || "";
+      lastInput.value = saved.last || "";
+    }
   } catch (_) {}
 })();

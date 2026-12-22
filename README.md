@@ -13,10 +13,10 @@ pop-up, slides 7–18 = main site).
 | `pages/templates/site.html` | `/en/`, `/es/` — the main one-page site + welcome pop-up |
 | `website/static/css/site.css` | Styles (colors and fonts mapped from the deck at the top) |
 | `website/static/js/site.js` | Nav, scroll fade-ins, pop-up, photo carousel |
-| `website/static/js/rsvp.js` | RSVP code lookup + the on-site RSVP form (questions come from the Google Form) |
+| `website/static/js/rsvp.js` | RSVP name lookup (first + last name) + the on-site RSVP form (questions come from the Google Form) |
 | `website/app.py` | Flask routes, RSVP backend URL, photo list |
 | `website/build.py` | Renders everything to `website/docs/` (deployed by GitHub Actions) |
-| `rsvp-backend/` | Apps Script for the wedding planning sheet (code lookup, on-site form → Google Form, submit trigger) |
+| `rsvp-backend/` | Apps Script for the wedding planning sheet (name lookup, on-site form → Google Form, submit trigger) |
 
 ## Run locally
 

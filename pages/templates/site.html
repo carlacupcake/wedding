@@ -136,8 +136,14 @@
     <p class="note">{{ t.rsvp.deadline | safe }}</p>
     <p class="body">{{ t.rsvp.prompt | safe }}</p>
     <form class="rsvp-field" id="rsvp-lookup" autocomplete="on">
-      <label class="visually-hidden" for="rsvp-code">{{ t.rsvp.prompt }}</label>
-      <input id="rsvp-code" name="code" type="text" placeholder="{{ t.rsvp.placeholder }}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required>
+      <div class="rsvp-name">
+        <label for="rsvp-first">{{ t.rsvp.first_label }}</label>
+        <input id="rsvp-first" name="first" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="60" required>
+      </div>
+      <div class="rsvp-name">
+        <label for="rsvp-last">{{ t.rsvp.last_label }}</label>
+        <input id="rsvp-last" name="last" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="60" required>
+      </div>
       <button class="btn" type="submit">{{ t.rsvp.button }}</button>
     </form>
     <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
