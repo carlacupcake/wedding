@@ -42,7 +42,10 @@ master copy; paste it into Apps Script whenever it changes.
    (Sheets, Forms, and fetching the forms' public pages). After this, every new or
    edited response fills in **RSVP Status**, **Last Updated** and **Edit Response URL**
    on that party's row.
-4. **Check what guests will see.** Run **Wedding RSVP → Check Guest Names for Website
+4. **Set up Party IDs.** Run **Wedding RSVP → Set Up Party IDs** (safe to re-run). If it
+   reports new IDs, also run **Wedding RSVP → Populate Pre-Filled URLs** so the stored
+   links match.
+   **Check what guests will see.** Run **Wedding RSVP → Check Guest Names for Website
    Lookup**: it logs any guest names that can't be found (no last name, e.g. just
    "Maria") and names shared by two parties. Then put a real guest's first and last name
    into `debugSiteForm` and run it (approve the Forms permission if asked). The log lists that
@@ -69,7 +72,8 @@ other columns (like the flight columns). Just don't rename these:
 | Preferred Language | `English` or `Spanish`: which form the party gets |
 | Adults Invited to After Party as well? | `Yes (*)` / `No (~)` |
 | Form Bucket, Form Section | Routing inside the form (unchanged from before) |
-| Code to Enter Site | The party's internal ID (must be unique, and filled in for every party). Guests never see or type it; it is written into the forms' hidden "Party Code" question so responses can be matched back to the row |
+| Party ID (or the old "Code to Enter Site") | The party's internal ID. Guests never see or type it; it is written into the forms' hidden "Party Code" question so responses can be matched back to the row. **Wedding RSVP → Set Up Party IDs** adds this column if it's missing and fills in blank or duplicate IDs (reusing the old codes from the pre-filled links). Don't edit or delete it once RSVPs start arriving |
+| First / Last Name of First Person on Invitation | Optional. Also searched by the website lookup |
 | Entry field ID | Stored pre-filled link. Used as a fallback if building one fails |
 | RSVP Status, Last Updated, Edit Response URL | **Written by the script** when a response arrives |
 | Names | The first guest name. More names go in the columns to the right |

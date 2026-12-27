@@ -47,13 +47,19 @@ const HEADERS = {
   afterParty: "Adults Invited to After Party as well?",
   bucket: "Form Bucket",
   section: "Form Section",
-  code: "Code to Enter Site",
-  prefilledUrl: "Entry field ID",      // column J: pre-filled form URL
+  code: ["Party ID", "Code to Enter Site"],   // internal party ID (Wedding RSVP → Set Up Party IDs)
+  prefilledUrl: "Entry field ID",      // pre-filled form URL
   status: "RSVP Status",
   updated: "Last Updated",
   editUrl: "Edit Response URL",
   names: "Names"                       // first name column; more names follow to the right
 };
+// Used when present, but the script works without them.
+const OPTIONAL_HEADERS = {
+  firstName: "First Name of First Person on Invitation",
+  lastName: "Last Name of First Person on Invitation"
+};
+const PARTY_ID_HEADER = "Party ID";
 
 const SCHEMA_CACHE_VERSION = "v2";
 const STATUS_SUBMITTED = "Submitted";
@@ -117,17 +123,27 @@ function guestSheet_() {
   return sheet;
 }
 
-/** Map of HEADERS key → 0-based column index, read from row 1. */
-function columnMap_(headerRow) {
+/**
+ * Map of HEADERS key → 0-based column index, read from row 1. A HEADERS entry may list
+ * several accepted header texts. Missing OPTIONAL_HEADERS come back as undefined.
+ * allowMissing: keys that may be absent (used by setupPartyIds before it adds the column).
+ */
+function columnMap_(headerRow, allowMissing) {
   const norm = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
   const index = {};
   headerRow.forEach((h, i) => { if (norm(h) && !(norm(h) in index)) index[norm(h)] = i; });
+  const find = (names) => [].concat(names).map((n) => index[norm(n)]).find((i) => i !== undefined);
   const cols = {};
   Object.keys(HEADERS).forEach((key) => {
-    const i = index[norm(HEADERS[key])];
-    if (i === undefined) throw new Error('Guest List is missing the "' + HEADERS[key] + '" column');
+    const i = find(HEADERS[key]);
+    if (i === undefined && !(allowMissing || []).includes(key)) {
+      const label = [].concat(HEADERS[key])[0];
+      throw new Error('Guest List is missing the "' + label + '" column' +
+        (key === "code" ? ' — run Wedding RSVP → Set Up Party IDs to add it' : ""));
+    }
     cols[key] = i;
   });
+  Object.keys(OPTIONAL_HEADERS).forEach((key) => { cols[key] = find(OPTIONAL_HEADERS[key]); });
   return cols;
 }
 
@@ -151,7 +167,9 @@ function readParties_() {
       status: String(row[cols.status] || "").trim(),
       updated: row[cols.updated],
       editUrl: String(row[cols.editUrl] || "").trim(),
-      names: row.slice(cols.names).map((n) => String(n == null ? "" : n).trim()).filter(Boolean)
+      names: row.slice(cols.names).map((n) => String(n == null ? "" : n).trim()).filter(Boolean),
+      firstPerson: cols.firstName === undefined || cols.lastName === undefined ? ""
+        : (String(row[cols.firstName] || "").trim() + " " + String(row[cols.lastName] || "").trim()).trim()
     });
   }
   return { parties: parties, cols: cols };
@@ -573,6 +591,14 @@ function partyByCode_(code) {
   return parties.find((p) => normalizeCode(p.code) === code) || null;
 }
 
+/** Every name the website can find this party by: the Names columns, plus the
+ *  "First/Last Name of First Person on Invitation" columns when filled in. */
+function lookupNames_(party) {
+  const names = party.names.filter((n) => !isPlaceholderName(n));
+  if (party.firstPerson && nameTokens(party.firstPerson).length >= 2) names.push(party.firstPerson);
+  return names;
+}
+
 /**
  * The party a typed first + last name belongs to.
  * → { party } | { error: "missing_name" | "not_found" | "ambiguous" }
@@ -584,7 +610,7 @@ function findPartyByName_(first, last) {
   const { parties } = readParties_();
   let best = 0, matches = [];
   parties.forEach((party) => {
-    const score = Math.max(0, ...party.names.filter((n) => !isPlaceholderName(n)).map((n) => nameMatchScore(first, last, n)));
+    const score = Math.max(0, ...lookupNames_(party).map((n) => nameMatchScore(first, last, n)));
     if (!score) return;
     if (score > best) { best = score; matches = [party]; }
     else if (score === best) matches.push(party);
@@ -771,7 +797,8 @@ function syncExistingResponses() {
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("Wedding RSVP")
-    .addItem("Populate Pre-Filled URLs in Col J", "populatePrefilledUrlsToColJ")
+    .addItem("Set Up Party IDs", "setupPartyIds")
+    .addItem("Populate Pre-Filled URLs", "populatePrefilledUrlsToColJ")
     .addItem("Install RSVP Triggers (once)", "installRsvpTriggers")
     .addItem("Sync Existing Responses", "syncExistingResponses")
     .addItem("Check All Form Buckets (log)", "debugAllBuckets")
@@ -799,7 +826,7 @@ function populatePrefilledUrlsToColJ() {
       : "";
     sheet.getRange(party.rowNumber, cols.prefilledUrl + 1).setValue(url);
   });
-  toast_("Populated pre-filled form URLs into Col J.");
+  toast_("Populated pre-filled form URLs into the \"" + HEADERS.prefilledUrl + "\" column.");
 }
 
 /** Run from the editor to check both forms' section & entry ID mappings. */
@@ -810,6 +837,64 @@ function debugPrintSchemas() {
   });
 }
 
+/**
+ * Menu: Wedding RSVP → Set Up Party IDs. Safe to re-run.
+ * Every party needs a unique internal ID: the site writes it into the forms' hidden
+ * "Party Code" question so each response can be matched back to its row. Guests never
+ * see it. This adds a "Party ID" column (just left of Names) if there isn't one, then
+ * fills in any blank or duplicate IDs, reusing the old code stored in the row's
+ * pre-filled link where possible so earlier responses stay linked.
+ */
+function setupPartyIds() {
+  const sheet = guestSheet_();
+  let data = sheet.getDataRange().getValues();
+  let cols = columnMap_(data[0], ["code"]);
+  if (cols.code === undefined) {
+    sheet.insertColumnBefore(cols.names + 1);
+    sheet.getRange(1, cols.names + 1).setValue(PARTY_ID_HEADER);
+    data = sheet.getDataRange().getValues();
+    cols = columnMap_(data[0]);
+  }
+  const used = {};
+  const ids = [];
+  let restored = 0, generated = 0, kept = 0;
+  const fresh = () => {
+    const L = "ABCDEFGHJKLMNPQRSTUVWXYZ", D = "23456789";   // no I/O/0/1 look-alikes
+    let id;
+    do {
+      id = L[Math.floor(Math.random() * L.length)] + L[Math.floor(Math.random() * L.length)] +
+           D[Math.floor(Math.random() * D.length)] + D[Math.floor(Math.random() * D.length)];
+    } while (used[id]);
+    return id;
+  };
+  for (let r = 1; r < data.length; r++) {
+    const row = data[r];
+    const hasNames = row.slice(cols.names).some((v) => String(v || "").trim());
+    let id = normalizeCode(row[cols.code]);
+    if (id && !used[id]) { kept++; }
+    else if (hasNames) {
+      const old = codeFromPrefilledUrl_(String(row[cols.prefilledUrl] || ""));
+      if (old && !used[old]) { id = old; restored++; }
+      else { id = fresh(); generated++; }
+    } else id = "";
+    if (id) used[id] = true;
+    ids.push([id]);
+  }
+  if (ids.length) sheet.getRange(2, cols.code + 1, ids.length, 1).setValues(ids);
+  const msg = "Party IDs: " + kept + " kept, " + restored + " restored from the pre-filled links, " + generated + " new.";
+  Logger.log(msg + (generated ? " Run \"Populate Pre-Filled URLs\" so the stored links use the new IDs." : ""));
+  toast_(msg);
+}
+
+/** The Party Code inside a stored pre-filled link (the first entry.<id>= value), or "". */
+function codeFromPrefilledUrl_(url) {
+  const m = /[?&]entry\.\d+=([^&#]*)/.exec(url || "");
+  if (!m) return "";
+  let v = m[1];
+  try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (_) {}
+  return normalizeCode(v);
+}
+
 /** Run from the editor: logs what the website would get for a name. */
 function testLookup() {
   const first = "Jane", last = "Doe"; // replace with a real guest from the Guest List
@@ -817,20 +902,34 @@ function testLookup() {
 }
 
 /**
- * Run from the editor: lists Guest List names the website can't find (no last name,
- * e.g. just "Maria"), and names shared by more than one party. Placeholders like
+ * Run from the editor: lists parties the website can't find (no guest with a first AND
+ * last name), names shared by more than one party, and missing/duplicate Party IDs. Placeholders like
  * "Plus 1" are skipped. The results only appear in the editor's execution log.
  */
 function checkGuestNamesForLookup() {
   const { parties } = readParties_();
   const seen = {};
   let problems = 0;
+  const data = guestSheet_().getDataRange().getValues();
+  const cols = columnMap_(data[0]);
+  const ids = {};
+  for (let r = 1; r < data.length; r++) {
+    const hasNames = data[r].slice(cols.names).some((v) => String(v || "").trim());
+    const id = normalizeCode(data[r][cols.code]);
+    if (hasNames && !id) { Logger.log("Row " + (r + 1) + ": no Party ID, so this party can't RSVP on the site (run Set Up Party IDs)"); problems++; }
+    if (id && ids[id]) { Logger.log("Rows " + ids[id] + " and " + (r + 1) + " have the same Party ID (run Set Up Party IDs)"); problems++; }
+    if (id) ids[id] = ids[id] || r + 1;
+  }
   parties.forEach((party) => {
-    const real = party.names.filter((n) => !isPlaceholderName(n));
-    if (!real.length) { Logger.log("Row " + party.rowNumber + ": no guest names"); problems++; }
+    const real = lookupNames_(party).filter((n) => nameTokens(n).length >= 2);
+    // One findable guest per party is enough (kids listed by first name only are fine).
+    if (!real.length) {
+      Logger.log("Row " + party.rowNumber + ": nobody in this party can be found — add a last name to one of the " +
+        "Names, or fill in the First/Last Name of First Person columns");
+      problems++;
+    }
     real.forEach((n) => {
       const t = nameTokens(n);
-      if (t.length < 2) { Logger.log("Row " + party.rowNumber + ": \"" + n + "\" has no last name, so it can't be looked up"); problems++; return; }
       const key = t[0] + " " + t[t.length - 1];
       if (seen[key] && seen[key] !== party.rowNumber) {
         Logger.log("Rows " + seen[key] + " and " + party.rowNumber + ": \"" + n + "\" shares a first + last name with another party (they'll be asked for the full name)");

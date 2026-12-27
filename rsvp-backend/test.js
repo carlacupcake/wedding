@@ -302,4 +302,65 @@ test("'No' to every main-event attendance question skips the rest of the form", 
   assert.ok(!saved.has(fake.ids.accomA.id)); // hidden questions aren't sent to the Form
 });
 
+// ---- the current sheet layout: no ID column, first-person name columns ----------
+// Mirrors the real Guest List after "Code to Enter Site" was deleted: old codes only
+// survive inside the stored pre-filled links ("Entry field ID").
+(function () {
+  const H2 = ["Guest of Bride or Groom", "Preferred Language", "Address", "Number of Adults in Party",
+    "Number of Children in Party", "Adults Invited to After Party as well?", "Form Bucket", "Form Section",
+    "Entry field ID", "RSVP Status", "Last Updated", "Edit Response URL",
+    "First Name of First Person on Invitation", "Last Name of First Person on Invitation", "Names"];
+  const link = (code) => "https://docs.google.com/forms/d/e/x/viewform?usp=pp_url&entry.960633918=" + code + "&entry.5=Bucket+1";
+  const row = (url, first, last, names) => ["", "English", "", 1, 0, "No (~)", 1, 2, url, "", "", "", first, last].concat(names);
+  let grid = [
+    H2,
+    row(link("ab12"), "Laura", "Frías", ["Laura", "Plus 1"]),        // Names has no surname
+    row(link("CD34"), "", "", ["Ann Lee"]),
+    row(link("CD34"), "", "", ["Bob Ray"]),                            // duplicate old code
+    row("", "", "", ["Cy Day"]),                                       // no stored link
+    row("", "", "", []),                                               // empty row
+  ];
+  const w = Math.max(...grid.map((r) => r.length));
+  grid = grid.map((r) => r.concat(Array(w - r.length).fill("")));
+  const sh = {
+    getDataRange: () => ({ getValues: () => grid.map((r) => r.slice()) }),
+    insertColumnBefore: (c) => { grid.forEach((r) => r.splice(c - 1, 0, "")); },
+    getRange: (r, c, nr, nc) => ({
+      setValue: (v) => { grid[r - 1][c - 1] = v; },
+      setValues: (vals) => vals.forEach((vr, i) => vr.forEach((v, j) => { grid[r - 1 + i][c - 1 + j] = v; })),
+    }),
+  };
+  const box = Object.assign({}, sandbox, {
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: () => sh }), getActive: () => ({ toast() {} }) },
+    Logger: { log() {} },
+  });
+  vm.createContext(box);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "Code.gs"), "utf8"), box);
+  const look = (p) => JSON.parse(box.doGet({ parameter: p }).getContent());
+
+  test("without an ID column, lookups fail clearly until Set Up Party IDs is run", () => {
+    assert.strictEqual(look({ first: "Ann", last: "Lee" }).error, "server_error");
+  });
+  test("Set Up Party IDs adds the column, restores old codes, replaces duplicates", () => {
+    box.setupPartyIds();
+    const col = grid[0].indexOf("Party ID");
+    assert.strictEqual(col, grid[0].indexOf("Names") - 1);               // just left of Names
+    const ids = grid.slice(1).map((r) => r[col]);
+    assert.strictEqual(ids[0], "AB12");                                  // restored from the link
+    assert.strictEqual(ids[1], "CD34");
+    assert.ok(/^[A-Z]{2}\d{2}$/.test(ids[2]) && ids[2] !== "CD34");        // duplicate → new ID
+    assert.ok(/^[A-Z]{2}\d{2}$/.test(ids[3]));                            // no link → new ID
+    assert.strictEqual(ids[4], "");                                      // empty row left alone
+    const again = grid.map((r) => r.slice());
+    box.setupPartyIds();                                                 // safe to re-run
+    assert.deepStrictEqual(grid, again);
+  });
+  test("first-person name columns are used for lookup (Names has only 'Laura')", () => {
+    const r = look({ first: "laura", last: "frias" });
+    assert.strictEqual(r.valid, true);
+    assert.deepStrictEqual(r.names, ["Laura"]);
+    assert.strictEqual(look({ first: "Bob", last: "Ray" }).valid, true);
+  });
+})();
+
 console.log("\n" + passed + " tests passed");
