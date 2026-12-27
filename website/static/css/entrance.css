@@ -25,6 +25,11 @@
   text-shadow: 0 1px 14px rgba(45, 74, 50, 0.35);   /* keeps the white names crisp over pale petals */
 }
 
+/* Full names (two lines, small "&"). Pablo's line is the widest, so it sets the size:
+   it fills ~88% of a phone and stays at 88px on large screens. */
+.full-names { font-size: clamp(2.2rem, min(11.5vw, 7.2vw + 1rem), 5.5rem); line-height: 1; text-wrap: balance; }
+.full-names .amp { display: inline; font-size: 0.6em; }   /* stays on Carla’s line */
+
 /* ---------- Landing page (slide 22) — overrides the slide-5 rules in site.css ---------- */
 .landing-panel {
   width: 100%;

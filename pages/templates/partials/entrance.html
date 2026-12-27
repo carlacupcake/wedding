@@ -6,7 +6,7 @@
   <div class="entrance-stage">
     <div class="entrance-photo" aria-hidden="true"></div>
     <div class="entrance-panel">
-      <h1 class="landing-names entrance-names"><span>{{ t.brand | safe }}</span><span class="year">{{ t.year }}</span></h1>
+      <h1 class="landing-names entrance-names full-names">{% for line in t.full_names %}<span>{{ line | safe }}</span>{% endfor %}<span class="year">{{ t.year }}</span></h1>
     </div>
     <a class="entrance-continue" href="#welcome" data-entrance-continue>
       <span>{{ t.entrance["continue"] }}</span>

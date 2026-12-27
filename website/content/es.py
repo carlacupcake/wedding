@@ -16,6 +16,12 @@ META = {
 
 BRAND = "Carla &amp; Pablo"
 YEAR = "2027"
+# Full names on the pink language page and entrance (option B: two lines, small "&").
+# The pop-up, menu bar and footer keep BRAND.
+FULL_NAMES = [
+    'Carla Joy Becker <span class="amp">&amp;</span>',
+    "José Pablo Vélez Sánchez",
+]
 
 # (section id, nav label). Order here is the order of the nav links.
 NAV = [
